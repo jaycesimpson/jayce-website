@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jayce Simpson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400&family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,300;1,14..32,400&family=SF+Mono,JetBrains+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ============================
+     DESIGN TOKENS
+     ============================ */
+  :root {
+    /* Glass */
+    --glass-bg: rgba(30, 30, 40, 0.42);
+    --glass-bg-hover: rgba(30, 30, 40, 0.52);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-border-subtle: rgba(255, 255, 255, 0.07);
+    --glass-highlight: linear-gradient(170deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 40%, transparent 70%);
+    --glass-shadow: 0 12px 48px rgba(0,0,0,0.35), 0 4px 16px rgba(0,0,0,0.25);
+    --glass-blur: blur(50px) saturate(180%) brightness(1.02);
+    --glass-radius: 16px;
+    --glass-radius-sm: 12px;
+
+    /* Typography */
+    --text: #F2EFE9;
+    --text-secondary: rgba(242, 239, 233, 0.72);
+    --text-tertiary: rgba(242, 239, 233, 0.42);
+    --text-ghost: rgba(242, 239, 233, 0.14);
+    --serif: 'Newsreader', Georgia, serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: 'JetBrains Mono', 'SF Mono', monospace;
+    --hand: 'Caveat', cursive;
+
+    /* Accents */
+    --accent: #E2B855;
+    --accent-dim: rgba(226, 184, 85, 0.14);
+    --teal: #3DDBA9;
+    --teal-dim: rgba(61, 219, 169, 0.12);
+    --blue: #6CB4FF;
+    --blue-dim: rgba(108, 180, 255, 0.12);
+
+    /* Traffic lights */
+    --tl-red: #FF5F57;
+    --tl-yellow: #FEBC2E;
+    --tl-green: #28C840;
+  }
+
+  /* ============================
+     RESET & BASE
+     ============================ */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #000;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.55;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    user-select: none;
+    cursor: default;
+  }
+
+  ::selection { background: var(--accent); color: #000; }
+
+  /* ============================
+     WALLPAPER — Vibrant mesh gradient
+     ============================ */
+  .wallpaper {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: #080810;
+  }
+
+  /* Animated gradient orbs */
+  .wallpaper .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    will-change: transform;
+  }
+
+  .orb-1 {
+    width: 900px; height: 900px;
+    background: radial-gradient(circle, rgba(140, 60, 220, 0.6) 0%, rgba(90, 40, 180, 0.3) 40%, transparent 70%);
+    top: -20%; left: -10%;
+    animation: drift1 25s ease-in-out infinite;
+  }
+
+  .orb-2 {
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(40, 180, 220, 0.5) 0%, rgba(30, 140, 200, 0.25) 40%, transparent 70%);
+    top: 10%; right: -5%;
+    animation: drift2 30s ease-in-out infinite;
+  }
+
+  .orb-3 {
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(220, 100, 60, 0.45) 0%, rgba(200, 80, 120, 0.2) 40%, transparent 70%);
+    bottom: -15%; left: 30%;
+    animation: drift3 28s ease-in-out infinite;
+  }
+
+  .orb-4 {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(60, 200, 150, 0.35) 0%, rgba(40, 160, 130, 0.15) 40%, transparent 70%);
+    bottom: 20%; right: 15%;
+    animation: drift4 22s ease-in-out infinite;
+  }
+
+  .orb-5 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(200, 160, 60, 0.3) 0%, rgba(180, 120, 40, 0.1) 40%, transparent 70%);
+    top: 40%; left: 10%;
+    animation: drift5 20s ease-in-out infinite;
+  }
+
+  @keyframes drift1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(60px, 40px) scale(1.05); }
+    66% { transform: translate(-30px, 60px) scale(0.97); }
+  }
+  @keyframes drift2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(-50px, 50px) scale(1.08); }
+    66% { transform: translate(40px, -30px) scale(0.95); }
+  }
+  @keyframes drift3 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(40px, -40px) scale(0.96); }
+    66% { transform: translate(-60px, -20px) scale(1.06); }
+  }
+  @keyframes drift4 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(-40px, -50px) scale(1.04); }
+    66% { transform: translate(50px, 30px) scale(0.98); }
+  }
+  @keyframes drift5 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(30px, -40px) scale(1.1); }
+  }
+
+  /* Noise overlay for grain */
+  .wallpaper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    background-size: 256px;
+    opacity: 0.5;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+
+  /* ============================
+     MENU BAR — Fully transparent (Tahoe)
+     ============================ */
+  .menubar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    z-index: 5000;
+    font-size: 13px;
+    font-weight: 500;
+    /* Transparent — wallpaper shows through */
+    background: rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(60px) saturate(200%);
+    -webkit-backdrop-filter: blur(60px) saturate(200%);
+  }
+
+  .mb-left { display: flex; align-items: center; gap: 16px; }
+  .mb-right { margin-left: auto; display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--text-secondary); }
+
+  .mb-apple { font-size: 14px; opacity: 0.85; cursor: pointer; }
+  .mb-apple:hover { opacity: 1; }
+
+  .mb-app {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 0.005em;
+  }
+
+  .mb-item {
+    font-size: 12.5px;
+    font-weight: 400;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+  .mb-item:hover { color: var(--text); }
+
+  .mb-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--teal);
+    animation: pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+
+  /* ============================
+     LIQUID GLASS WINDOW
+     ============================ */
+  .window {
+    position: absolute;
+    border-radius: var(--glass-radius);
+    overflow: hidden;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+
+    /* The Liquid Glass material */
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 0.5px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+
+    /* Entrance */
+    opacity: 0;
+    transform: scale(0.88) translateY(20px);
+    animation: winIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transition: box-shadow 0.3s, border-color 0.3s;
+  }
+
+  /* Specular highlight layer */
+  .window::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--glass-highlight);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Inner top-edge light refraction */
+  .window::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 10%; right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .window:hover { border-color: rgba(255, 255, 255, 0.16); }
+
+  .window.focused {
+    box-shadow: 0 16px 64px rgba(0,0,0,0.45), 0 6px 24px rgba(0,0,0,0.3);
+  }
+
+  @keyframes winIn {
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .win-delay-1 { animation-delay: 0.06s; }
+  .win-delay-2 { animation-delay: 0.12s; }
+  .win-delay-3 { animation-delay: 0.2s; }
+  .win-delay-4 { animation-delay: 0.3s; }
+  .win-delay-5 { animation-delay: 0.4s; }
+  .win-delay-6 { animation-delay: 0.5s; }
+
+  /* --- Title bar --- */
+  .tb {
+    height: 36px;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    padding: 0 13px;
+    position: relative;
+    z-index: 3;
+    cursor: default;
+    background: rgba(255,255,255,0.015);
+    border-bottom: 0.5px solid rgba(255,255,255,0.04);
+  }
+
+  .tl { display: flex; gap: 7px; align-items: center; }
+  .tl-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    position: relative;
+    transition: all 0.12s;
+  }
+  .tl-r { background: var(--tl-red); }
+  .tl-y { background: var(--tl-yellow); }
+  .tl-g { background: var(--tl-green); }
+
+  /* Dim when window not hovered */
+  .window:not(:hover) .tl-dot { background: rgba(255,255,255,0.1); }
+
+  /* Symbols on hover */
+  .window:hover .tl-r::after { content: '×'; }
+  .window:hover .tl-y::after { content: '−'; }
+  .window:hover .tl-g::after { content: '+'; }
+  .window:hover .tl-dot::after {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(0,0,0,0.5);
+    line-height: 1;
+  }
+
+  .tb-title {
+    flex: 1;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-tertiary);
+    font-weight: 400;
+    margin-right: 44px;
+    letter-spacing: 0.01em;
+  }
+
+  /* --- Window body --- */
+  .wb {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.06) transparent;
+  }
+  .wb::-webkit-scrollbar { width: 4px; }
+  .wb::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.05); border-radius: 2px; }
+
+  /* ============================
+     WINDOW POSITIONS
+     ============================ */
+  .w-about    { top: 40px; left: 24px; width: 490px; height: 490px; }
+  .w-veyda    { top: 48px; left: 534px; width: 390px; height: 290px; }
+  .w-timeline { top: 356px; left: 534px; width: 390px; height: 290px; }
+  .w-story    { top: 100px; left: 944px; width: 310px; height: 350px; }
+  .w-ai       { bottom: 68px; left: 24px; width: 490px; height: 210px; }
+  .w-skel1    { top: 40px; right: 24px; width: 260px; height: 190px; }
+  .w-skel2    { bottom: 68px; right: 24px; width: 310px; height: 260px; }
+
+  /* ============================
+     ABOUT CONTENT
+     ============================ */
+  .about-hello {
+    font-family: var(--hand);
+    font-size: 19px;
+    color: var(--accent);
+    opacity: 0.7;
+    margin-bottom: 4px;
+  }
+
+  .about-name {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .about-bio {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--text-secondary);
+    font-weight: 400;
+  }
+  .about-bio strong { color: var(--text); font-weight: 600; }
+  .about-bio + .about-bio { margin-top: 10px; }
+
+  /* Pill tags */
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+
+  .pill {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 13px;
+    border-radius: 100px;
+    color: var(--text-tertiary);
+    transition: all 0.2s;
+    /* Glass pill */
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(8px);
+    border: 0.5px solid rgba(255,255,255,0.06);
+  }
+  .pill:hover { background: rgba(255,255,255,0.08); color: var(--text-secondary); border-color: rgba(255,255,255,0.1); }
+  .pill.active { background: var(--accent-dim); border-color: rgba(226,184,85,0.2); color: var(--accent); }
+
+  .socials {
+    display: flex; gap: 12px; margin-top: 16px;
+    padding-top: 14px; border-top: 0.5px solid rgba(255,255,255,0.04);
+  }
+  .socials a {
+    font-size: 11.5px; font-family: var(--mono); font-weight: 400;
+    color: var(--text-tertiary); text-decoration: none; transition: color 0.15s;
+  }
+  .socials a:hover { color: var(--accent); }
+
+  /* ============================
+     VEYDA CONTENT
+     ============================ */
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 10px; font-family: var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 100px;
+    margin-bottom: 12px;
+  }
+  .badge-teal { color: var(--teal); background: var(--teal-dim); border: 0.5px solid rgba(61,219,169,0.12); }
+  .badge-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; animation: pulse 2s ease-in-out infinite; }
+
+  .v-title { font-family: var(--serif); font-size: 23px; font-weight: 400; letter-spacing: -0.01em; margin-bottom: 10px; }
+  .v-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.7; font-weight: 400; }
+  .v-desc + .v-desc { margin-top: 6px; }
+
+  .pillar-row { display: flex; gap: 5px; margin-top: 16px; flex-wrap: wrap; }
+  .pillar-chip {
+    font-size: 10px; font-family: var(--mono); color: var(--text-ghost);
+    padding: 4px 9px; border: 0.5px dashed rgba(255,255,255,0.06); border-radius: 6px;
+  }
+
+  /* ============================
+     TIMELINE CONTENT
+     ============================ */
+  .ti {
+    display: grid; grid-template-columns: 50px 1fr; gap: 10px;
+    padding: 10px 0; border-bottom: 0.5px solid rgba(255,255,255,0.03);
+    transition: background 0.15s; margin: 0 -20px; padding-left: 20px; padding-right: 20px;
+  }
+  .ti:last-child { border-bottom: none; }
+  .ti:hover { background: rgba(255,255,255,0.02); }
+
+  .ti-yr { font-size: 11px; font-family: var(--mono); color: var(--accent); opacity: 0.5; font-weight: 300; padding-top: 1px; }
+  .ti-name { font-size: 13px; font-weight: 500; margin-bottom: 1px; letter-spacing: -0.01em; }
+  .ti-sub { font-size: 11px; color: var(--text-tertiary); font-weight: 400; line-height: 1.45; }
+  .ti.current .ti-name { color: var(--teal); }
+
+  /* ============================
+     STORY CONTENT
+     ============================ */
+  .w-story .wb { background: linear-gradient(180deg, rgba(226,184,85,0.02) 0%, transparent 50%); }
+
+  .story-line {
+    font-family: var(--hand); font-size: 17px; color: var(--text-secondary);
+    line-height: 1.6; margin-bottom: 12px;
+  }
+  .story-line .hl {
+    color: var(--accent);
+    text-decoration: underline; text-decoration-style: wavy;
+    text-underline-offset: 3px; text-decoration-color: rgba(226,184,85,0.3);
+  }
+
+  .story-prose {
+    font-size: 12px; color: var(--text-tertiary); line-height: 1.75; font-weight: 400;
+    margin-top: 14px; padding-top: 12px; border-top: 0.5px solid rgba(255,255,255,0.03);
+  }
+
+  .story-sig {
+    font-family: var(--hand); font-size: 14px; color: var(--accent); opacity: 0.35;
+    margin-top: 12px; transform: rotate(-1.5deg); display: inline-block;
+  }
+
+  /* ============================
+     AI WINDOW
+     ============================ */
+  .ai-top { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .ai-icon {
+    width: 26px; height: 26px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent), #EDD07A);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: #1a1a1a; font-family: var(--serif);
+  }
+  .ai-label { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+  .ai-sub { font-size: 10px; color: var(--text-tertiary); font-weight: 400; }
+
+  .ai-msgs { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .ai-msg {
+    font-size: 13px; line-height: 1.6; max-width: 88%;
+    padding: 9px 13px; border-radius: 14px; font-weight: 400;
+  }
+  .ai-msg.user {
+    align-self: flex-end; color: var(--text-secondary);
+    background: var(--blue-dim); border: 0.5px solid rgba(108,180,255,0.08);
+    border-bottom-right-radius: 4px;
+  }
+  .ai-msg.bot {
+    align-self: flex-start; color: var(--text-secondary);
+    background: rgba(255,255,255,0.04); border: 0.5px solid rgba(255,255,255,0.04);
+    border-bottom-left-radius: 4px;
+  }
+  .ai-msg strong { color: var(--text); font-weight: 500; }
+
+  .ai-input-wrap {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 12px; border-radius: var(--glass-radius-sm);
+    background: rgba(255,255,255,0.03); border: 0.5px solid rgba(255,255,255,0.06);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .ai-input-wrap:focus-within { border-color: rgba(108,180,255,0.25); background: rgba(255,255,255,0.04); }
+
+  .ai-input {
+    flex: 1; background: none; border: none; outline: none;
+    color: var(--text); font-family: var(--sans); font-size: 13px; font-weight: 400;
+  }
+  .ai-input::placeholder { color: var(--text-ghost); }
+
+  .ai-send {
+    width: 26px; height: 26px; border-radius: 7px;
+    background: rgba(108,180,255,0.15); border: none; cursor: pointer;
+    color: var(--blue); display: flex; align-items: center; justify-content: center;
+    font-size: 14px; transition: background 0.15s;
+  }
+  .ai-send:hover { background: rgba(108,180,255,0.25); }
+
+  .typing-cursor {
+    display: inline-block; width: 2px; height: 13px;
+    background: var(--blue); animation: blink 1s step-end infinite;
+    vertical-align: middle; margin-left: 1px;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ============================
+     SKELETON WINDOWS
+     ============================ */
+  .window.skel {
+    border-style: dashed;
+    border-color: rgba(255,255,255,0.07);
+    background: rgba(20,20,28,0.3);
+    backdrop-filter: blur(30px) saturate(120%);
+    -webkit-backdrop-filter: blur(30px) saturate(120%);
+  }
+  .window.skel::before { background: linear-gradient(165deg, rgba(255,255,255,0.04) 0%, transparent 35%); }
+  .window.skel .tb { border-bottom-style: dashed; border-bottom-color: rgba(255,255,255,0.04); }
+  .window.skel .tb-title { opacity: 0.3; font-style: italic; }
+
+  .sk-line {
+    height: 9px; border-radius: 5px; margin-bottom: 9px;
+    background: rgba(255,255,255,0.04);
+    animation: shimmer 2.8s ease-in-out infinite;
+  }
+  .sk-line:nth-child(odd) { animation-delay: 0.4s; }
+  .sk-w-full { width: 100%; } .sk-w-3 { width: 75%; } .sk-w-2 { width: 50%; } .sk-w-1 { width: 33%; } .sk-w-23 { width: 66%; }
+
+  .sk-block {
+    border-radius: 10px; margin-bottom: 9px;
+    background: rgba(255,255,255,0.02); border: 0.5px dashed rgba(255,255,255,0.04);
+    display: flex; align-items: center; justify-content: center;
+    animation: shimmer 2.8s ease-in-out infinite;
+  }
+  .sk-block span { font-size: 10px; font-family: var(--mono); color: var(--text-ghost); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .sk-circle {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(255,255,255,0.03); border: 0.5px dashed rgba(255,255,255,0.04);
+    animation: shimmer 2.8s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  .sk-row { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+
+  @keyframes shimmer { 0%,100% { opacity:1; } 50% { opacity:0.45; } }
+
+  .sk-note {
+    font-family: var(--hand); font-size: 14px; color: var(--accent); opacity: 0.25;
+    margin-top: 10px; text-align: center;
+  }
+
+  .draft-cursor {
+    display: inline-block; width: 6px; height: 14px; background: var(--accent);
+    opacity: 0.35; animation: blink 1s step-end infinite; vertical-align: middle; margin-left: 2px;
+  }
+
+  /* ============================
+     DOCK — macOS Tahoe Liquid Glass
+     ============================ */
+  .dock-wrap {
+    position: fixed;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5000;
+    padding: 3px;
+  }
+
+  .dock {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    padding: 4px 6px;
+    border-radius: 18px;
+
+    /* Liquid glass dock */
+    background: rgba(40, 40, 55, 0.38);
+    backdrop-filter: blur(50px) saturate(180%);
+    -webkit-backdrop-filter: blur(50px) saturate(180%);
+    border: 0.5px solid rgba(255,255,255,0.1);
+    box-shadow:
+      0 8px 40px rgba(0,0,0,0.3),
+      inset 0 0.5px 0 rgba(255,255,255,0.08),
+      inset 0 -0.5px 0 rgba(0,0,0,0.15);
+  }
+
+  .d-item {
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    position: relative;
+    text-decoration: none;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    color: var(--text);
+
+    /* Glass per-icon */
+    background: rgba(255,255,255,0.06);
+    border: 0.5px solid rgba(255,255,255,0.04);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+
+  .d-item:hover {
+    transform: translateY(-12px) scale(1.22);
+    background: rgba(255,255,255,0.14);
+    border-color: rgba(255,255,255,0.12);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  }
+
+  /* Adjacent items lift slightly on hover (macOS magnification) */
+  .d-item:hover + .d-item,
+  .d-item:has(+ .d-item:hover) {
+    transform: translateY(-4px) scale(1.06);
+  }
+
+  /* Open indicator dot */
+  .d-item.open::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.45);
+  }
+
+  /* Tooltip */
+  .d-item::before {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) scale(0.92);
+    font-size: 11px; font-weight: 500; font-family: var(--sans);
+    color: var(--text);
+    padding: 3px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0; pointer-events: none;
+    transition: all 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+    background: rgba(30,30,38,0.75);
+    backdrop-filter: blur(20px);
+    border: 0.5px solid rgba(255,255,255,0.08);
+  }
+  .d-item:hover::before { opacity: 1; transform: translateX(-50%) scale(1); }
+
+  .d-sep {
+    width: 1px; height: 34px;
+    background: rgba(255,255,255,0.06);
+    margin: 0 2px;
+    align-self: center;
+  }
+
+  /* Icon inner content */
+  .d-icon {
+    font-size: 20px;
+    line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; height: 100%;
+    border-radius: inherit;
+  }
+
+  /* Colored icon backgrounds */
+  .d-icon-gradient {
+    border-radius: inherit;
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 600;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  }
+
+  .dig-amber { background: linear-gradient(135deg, #D4A843, #EDD07A); color: #1a1a1a; }
+  .dig-teal { background: linear-gradient(135deg, #2BB89A, #5DE8C8); color: #0a2a22; }
+  .dig-slate { background: linear-gradient(135deg, #4a5568, #718096); }
+  .dig-rose { background: linear-gradient(135deg, #e8607a, #f8a0b0); color: #3a0a15; }
+  .dig-blue { background: linear-gradient(135deg, #4A90E8, #7AB8FF); color: #0a1a30; }
+  .dig-purple { background: linear-gradient(135deg, #7c5cbf, #b48eff); color: #1a0a30; }
+  .dig-social { background: rgba(255,255,255,0.03); font-size: 15px; font-weight: 600; color: var(--text-secondary); }
+
+  /* ============================
+     STICKY
+     ============================ */
+  .sticky {
+    position: absolute;
+    top: 38px; right: 310px;
+    width: 155px; padding: 12px;
+    z-index: 5;
+    transform: rotate(1.5deg);
+    opacity: 0;
+    animation: fadeIn 0.8s 1.4s ease forwards;
+    background: rgba(226,184,85,0.04);
+    border: 0.5px dashed rgba(226,184,85,0.12);
+    border-radius: 4px;
+  }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  .sticky p {
+    font-family: var(--hand); font-size: 14px;
+    color: var(--accent); line-height: 1.45; opacity: 0.5;
+  }
+
+  /* ============================
+     MOBILE
+     ============================ */
+  @media (max-width: 1100px) {
+    body { overflow-y: auto; overflow-x: hidden; }
+    .desktop { height: auto; min-height: 100vh; padding-bottom: 68px; }
+
+    .window {
+      position: relative !important;
+      top: auto !important; left: auto !important;
+      right: auto !important; bottom: auto !important;
+      width: calc(100% - 20px) !important;
+      height: auto !important;
+      margin: 5px 10px;
+      max-height: none;
+    }
+    .window:first-of-type { margin-top: 32px; }
+    .wb { max-height: none; }
+
+    .dock-wrap { position: fixed; bottom: 4px; }
+
+    .sticky {
+      position: relative; top: auto !important; right: auto !important;
+      margin: 5px 10px; width: calc(100% - 20px); transform: none;
+    }
+
+    .wallpaper { position: fixed; }
+  }
+
+  @media (max-width: 600px) {
+    .d-item { width: 40px; height: 40px; }
+    .dock { gap: 2px; padding: 3px 5px; border-radius: 15px; }
+    .d-sep { height: 28px; }
+    .d-icon-gradient { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- === WALLPAPER === -->
+<div class="wallpaper">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+  <div class="orb orb-5"></div>
+</div>
+
+<div class="desktop">
+
+  <!-- MENU BAR -->
+  <div class="menubar">
+    <div class="mb-left">
+      <span class="mb-apple"></span>
+      <span class="mb-app">Jayce Simpson</span>
+      <span class="mb-item">About</span>
+      <span class="mb-item">Work</span>
+      <span class="mb-item">Connect</span>
+    </div>
+    <div class="mb-right">
+      <div style="display:flex;align-items:center;gap:5px;"><div class="mb-dot"></div><span style="font-size:11px;">Building</span></div>
+      <span id="clock"></span>
+    </div>
+  </div>
+
+  <!-- STICKY -->
+  <div class="sticky">
+    <p>Some windows are still loading. That's the point. — J</p>
+  </div>
+
+  <!-- === WINDOW: ABOUT === -->
+  <div class="window w-about" id="w-about">
+    <div class="tb">
+      <div class="tl"><div class="tl-dot tl-r"></div><div class="tl-dot tl-y"></div><div class="tl-dot tl-g"></div></div>
+      <div class="tb-title">About</div>
+    </div>
+    <div class="wb">
+      <div class="about-hello">hey, i'm</div>
+      <h1 class="about-name">Jayce Simpson</h1>
+      <p class="about-bio">I build <strong>digital systems that make complex things feel simple</strong>. Currently the CEO of <strong>Veyda</strong> — a tech-enabled integrative health platform launching in Los Angeles.</p>
+      <p class="about-bio">For nearly a decade, I've led digital media for the <strong>City of West Hollywood</strong>. I run <strong>Modern Weird</strong>, a digital agency for the ones who know. Before all that: co-founded startups, got funded by the Gores family at 19, dropped out of college in a month, and grew up in a family where tech was the dinner conversation.</p>
+      <div class="pills">
+        <span class="pill active">CEO, Veyda</span>
+        <span class="pill">Digital Media, WeHo</span>
+        <span class="pill">Modern Weird</span>
+        <span class="pill">Entrepreneur</span>
+        <span class="pill">Los Angeles</span>
+      </div>
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/jaycesimpson/">LinkedIn →</a>
+        <a href="#">@jaycesimpson1</a>
+        <a href="#">X / Twitter</a>
+        <a href="mailto:hello@jaycesimpson.com">Email</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- === WINDOW: VEYDA === -->
+  <div class="window w-veyda win-delay-1" id="w-veyda">
+    <div class="tb">
+      <div class="tl"><div class="tl-dot tl-r"></div><div class="tl-dot tl-y"></div><div class="tl-dot tl-g"></div></div>
+      <div class="tb-title">Veyda</div>
+    </div>
+    <div class="wb">
+      <div class="badge badge-teal"><div class="badge-dot"></div> Pre-Launch</div>
+      <h2 class="v-title">The future of integrative health</h2>
+      <p class="v-desc">A tech-enabled platform built on five pillars of personalized, medically-backed wellness. Born from personal crisis. Built on the conviction that health shouldn't require a PhD to navigate.</p>
+      <p class="v-desc">First flagship health club — Los Angeles.</p>
+      <div class="pillar-row">
+        <span class="pillar-chip">pillar 01</span>
+        <span class="pillar-chip">pillar 02</span>
+        <span class="pillar-chip">pillar 03</span>
+        <span class="pillar-chip">pillar 04</span>
+        <span class="pillar-chip">pillar 05</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- === WINDOW: TIMELINE === -->
+  <div class="window w-timeline win-delay-2" id="w-timeline">
+    <div class="tb">
+      <div class="tl"><div class="tl-dot tl-r"></div><div class="tl-dot tl-y"></div><div class="tl-dot tl-g"></div></div>
+      <div class="tb-title">Career.log</div>
+    </div>
+    <div class="wb" style="padding:0;">
+      <div class="ti current">
+        <div class="ti-yr">2024–</div>
+        <div><div class="ti-name">Veyda — CEO</div><div class="ti-sub">Tech-enabled integrative health. VP → President → CEO.</div></div>
+      </div>
+      <div class="ti">
+        <div class="ti-yr">2017–</div>
+        <div><div class="ti-name">City of West Hollywood</div><div class="ti-sub">Digital Media Officer. 4× AFSCME board. 200+ employees.</div></div>
+      </div>
+      <div class="ti">
+        <div class="ti-yr">2021–23</div>
+        <div><div class="ti-name">Monarch / Noble 33 / Agency</div><div class="ti-sub">Brand, marketing, digital strategy, tech architecture.</div></div>
+      </div>
+      <div class="ti">
+        <div class="ti-yr">2015–17</div>
+        <div><div class="ti-name">Voyce App — Gores Family</div><div class="ti-sub">Co-founded. Beverly Hills. Funded at 19.</div></div>
+      </div>
+      <div class="ti">
+        <div class="ti-yr">2014–20</div>
+        <div><div class="ti-name">Vection Group — CPO</div><div class="ti-sub">iOS-era startup. Co-founded with dad.</div></div>
+      </div>
+      <div class="ti" style="opacity:0.3;">
+        <div class="ti-yr">~1996</div>
+        <div><div class="ti-name">Boot sequence</div><div class="ti-sub">SLO County. Animals. Computers. Curiosity.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- === WINDOW: STORY === -->
+  <div class="window w-story win-delay-3" id="w-story">
+    <div class="tb">
+      <div class="tl"><div class="tl-dot tl-r"></div><div class="tl-dot tl-y"></div><div class="tl-dot tl-g"></div></div>
+      <div class="tb-title">The Why — Draft</div>
+    </div>
+    <div class="wb">
+      <div class="story-line">I found my mom minutes before she would have died. <span class="hl">Cerebral aneurysm</span>. Severity 4 of 4.</div>
+      <div class="story-line">She wasn't expected to survive. I handled <span class="hl">everything</span> — insurance, care, decisions.</div>
+      <div class="story-line">She's 95% recovered now. That experience <span class="hl">cracked something open</span>.</div>
+      <div class="story-prose">After that, my own health collapsed. 45 lbs. Pre-diabetic. Sleep apnea. The wellness space was hopelessly fragmented. Two broken experiences → one conviction → <strong style="color:var(--teal);">Veyda</strong>.</div>
+      <div class="story-sig">^ the real origin story — J</div>
+    </div>
+  </div>
+
+  <!-- === WINDOW: AI === -->
+  <div class="window w-ai win-delay-4" id="w-ai">
+    <div class="tb">
+      <div class="tl"><div class="tl-dot tl-r"></div><div class="tl-dot tl-y"></div><div class="tl-dot tl-g"></div></div>
+      <div class="tb-title">Ask Jayce — AI</div>
+    </div>
+    <div class="wb">
+      <div class="ai-top">
+        <div class="ai-icon">JS</div>
+        <div><div class="ai-label">Ask me anything</div><div class="ai-sub">Powered by the things I've actually done</div></div>
+      </div>
+      <div class="ai-msgs">
+        <div class="ai-msg user">What are you working on right now?</div>
+        <div class="ai-msg bot">Building <strong>Veyda</strong> — a tech-enabled integrative health platform. Five-pillar approach to personalized wellness, launching in LA. Also heading into year 10 at the City of West Hollywood.<span class="typing-cursor"></span></div>
+      </div>
+      <div class="ai-input-wrap">
+        <input class="ai-input" type="text" placeholder="Ask about my work, story, or what I'm building..." />
+        <button class="ai-send">↑</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- === SKELETON 1 === -->
+  <div class="window skel w-skel1 win-delay-5" id="w-skel1">
+    <div class="tb">
+      <div class="tl"><div class="tl-dot tl-r"></div><div class="tl-dot tl-y"></div><div class="tl-dot tl-g"></div></div>
+      <div class="tb-title">Projects — Loading...</div>
+    </div>
+    <div class="wb">
+      <div class="sk-row"><div class="sk-circle"></div><div style="flex:1;"><div class="sk-line sk-w-23"></div><div class="sk-line sk-w-1"></div></div></div>
+      <div class="sk-block" style="height:52px;"><span>Coming soon</span></div>
+      <div class="sk-line sk-w-full"></div>
+      <div class="sk-line sk-w-3"></div>
+    </div>
+  </div>
+
+  <!-- === SKELETON 2 === -->
+  <div class="window skel w-skel2 win-delay-6" id="w-skel2">
+    <div class="tb">
+      <div class="tl"><div class="tl-dot tl-r"></div><div class="tl-dot tl-y"></div><div class="tl-dot tl-g"></div></div>
+      <div class="tb-title">untitled-next.md</div>
+    </div>
+    <div class="wb">
+      <div class="sk-block" style="height:38px;"><span>Header</span></div>
+      <div class="sk-line sk-w-full"></div>
+      <div class="sk-line sk-w-full"></div>
+      <div class="sk-line sk-w-3"></div>
+      <div class="sk-line sk-w-2"></div>
+      <div style="height:12px;"></div>
+      <div class="sk-block" style="height:36px;"><span>Image</span></div>
+      <div class="sk-line sk-w-full"></div>
+      <div class="sk-line sk-w-23"></div>
+      <div class="sk-note">still writing this part<span class="draft-cursor"></span></div>
+    </div>
+  </div>
+
+</div><!-- /desktop -->
+
+<!-- === DOCK === -->
+<div class="dock-wrap">
+  <div class="dock">
+    <div class="d-item open" data-tip="About" onclick="focusWin('w-about')">
+      <div class="d-icon"><div class="d-icon-gradient dig-amber" style="font-family:var(--serif);font-size:20px;font-weight:500;">JS</div></div>
+    </div>
+    <div class="d-item open" data-tip="Veyda" onclick="focusWin('w-veyda')">
+      <div class="d-icon"><div class="d-icon-gradient dig-teal">V</div></div>
+    </div>
+    <div class="d-item open" data-tip="Timeline" onclick="focusWin('w-timeline')">
+      <div class="d-icon"><div class="d-icon-gradient dig-slate">▤</div></div>
+    </div>
+    <div class="d-item open" data-tip="The Why" onclick="focusWin('w-story')">
+      <div class="d-icon"><div class="d-icon-gradient dig-rose">♡</div></div>
+    </div>
+    <div class="d-item open" data-tip="Ask AI" onclick="focusWin('w-ai')">
+      <div class="d-icon"><div class="d-icon-gradient dig-blue">✦</div></div>
+    </div>
+    <div class="d-item open" data-tip="Projects" onclick="focusWin('w-skel1')">
+      <div class="d-icon"><div class="d-icon-gradient dig-purple">◎</div></div>
+    </div>
+    <div class="d-sep"></div>
+    <a class="d-item" data-tip="LinkedIn" href="https://www.linkedin.com/in/jaycesimpson/" target="_blank">
+      <div class="d-icon"><div class="d-icon-gradient dig-social">in</div></div>
+    </a>
+    <a class="d-item" data-tip="Instagram" href="#">
+      <div class="d-icon"><div class="d-icon-gradient dig-social">◐</div></div>
+    </a>
+    <a class="d-item" data-tip="X" href="#">
+      <div class="d-icon"><div class="d-icon-gradient dig-social" style="font-size:14px;">𝕏</div></div>
+    </a>
+  </div>
+</div>
+
+<script>
+  // Clock
+  !function tick(){
+    const d=new Date(), h=d.getHours()%12||12, m=String(d.getMinutes()).padStart(2,'0');
+    document.getElementById('clock').textContent=`${h}:${m} ${d.getHours()>=12?'PM':'AM'}`;
+    setTimeout(tick,30000);
+  }();
+
+  // Focus window
+  let topZ=20;
+  function focusWin(id){
+    const w=document.getElementById(id);
+    if(!w)return;
+    topZ++;
+    w.style.zIndex=topZ;
+    w.classList.add('focused');
+    document.querySelectorAll('.window').forEach(o=>{if(o!==w)o.classList.remove('focused');});
+    w.style.transform='scale(1.006)';
+    setTimeout(()=>w.style.transform='',100);
+  }
+
+  document.querySelectorAll('.window').forEach(w=>{
+    w.addEventListener('mousedown',()=>{
+      topZ++;
+      w.style.zIndex=topZ;
+      document.querySelectorAll('.window').forEach(o=>{o.classList.remove('focused');});
+      w.classList.add('focused');
+    });
+  });
+
+  // Drag
+  document.querySelectorAll('.tb').forEach(tb=>{
+    let drag=false,sx,sy,ox,oy;
+    const w=tb.parentElement;
+    tb.addEventListener('mousedown',e=>{
+      if(e.target.classList.contains('tl-dot'))return;
+      drag=true; sx=e.clientX; sy=e.clientY;
+      const r=w.getBoundingClientRect(); ox=r.left; oy=r.top;
+      topZ++; w.style.zIndex=topZ;
+      w.style.transition='none';
+      document.body.style.cursor='grabbing';
+    });
+    document.addEventListener('mousemove',e=>{
+      if(!drag)return;
+      w.style.left=(ox+e.clientX-sx)+'px';
+      w.style.top=(oy+e.clientY-sy)+'px';
+      w.style.right='auto'; w.style.bottom='auto';
+    });
+    document.addEventListener('mouseup',()=>{
+      if(drag){drag=false;w.style.transition='';document.body.style.cursor='';}
+    });
+  });
+</script>
+</body>
+</html>

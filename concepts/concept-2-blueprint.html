@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concept 2: The Blueprint — Jayce Simpson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0C0F1A;
+    --text: #E8E4DD;
+    --text-muted: rgba(232, 228, 221, 0.4);
+    --teal: #00D4AA;
+    --teal-dim: rgba(0, 212, 170, 0.15);
+    --grid-line: rgba(232, 228, 221, 0.05);
+    --grid-line-strong: rgba(232, 228, 221, 0.08);
+    --dashed: rgba(232, 228, 221, 0.12);
+    --sans: 'Inter', -apple-system, sans-serif;
+    --condensed: 'Space Grotesk', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--teal);
+    color: var(--bg);
+  }
+
+  /* --- GRID BACKGROUND --- */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--grid-line-strong) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line-strong) 1px, transparent 1px);
+    background-size: 300px 300px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page { position: relative; z-index: 1; }
+
+  /* --- HEADER --- */
+  header {
+    padding: 40px 40px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-family: var(--condensed);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+
+  .logo span { color: var(--teal); }
+
+  nav a {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    margin-left: 32px;
+    transition: color 0.3s;
+  }
+
+  nav a:hover { color: var(--teal); }
+
+  /* --- ZONE MAP (HERO) --- */
+  .zone-map {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto auto;
+    gap: 2px;
+    padding: 80px 40px 0;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 768px) {
+    .zone-map {
+      grid-template-columns: 1fr 1fr;
+      padding: 40px 20px 0;
+    }
+    header { padding: 24px 20px 0; }
+    nav a { margin-left: 16px; font-size: 11px; }
+  }
+
+  @media (max-width: 480px) {
+    .zone-map { grid-template-columns: 1fr; }
+  }
+
+  .zone {
+    border: 1px solid var(--dashed);
+    padding: 40px 32px;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .zone::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .zone:hover::before { opacity: 1; }
+
+  .zone:hover {
+    border-color: var(--teal);
+    background: var(--teal-dim);
+  }
+
+  .zone-label {
+    font-family: var(--condensed);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 16px;
+  }
+
+  .zone-title {
+    font-family: var(--condensed);
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .zone-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .zone-measure {
+    font-size: 10px;
+    color: rgba(232, 228, 221, 0.15);
+    font-family: var(--condensed);
+    letter-spacing: 0.05em;
+    margin-top: 16px;
+  }
+
+  /* Dashed / incomplete zones */
+  .zone.incomplete {
+    border-style: dashed;
+    border-color: rgba(232, 228, 221, 0.08);
+  }
+
+  .zone.incomplete .zone-title {
+    opacity: 0.35;
+  }
+
+  .zone.incomplete .zone-desc {
+    opacity: 0.2;
+  }
+
+  .zone.active {
+    border-color: var(--teal);
+    background: rgba(0, 212, 170, 0.04);
+  }
+
+  .zone.active::before {
+    opacity: 1;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.5); }
+  }
+
+  /* === SECTION TITLE === */
+  .section-header {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 120px 40px 0;
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    border-top: 1px solid var(--grid-line-strong);
+  }
+
+  @media (max-width: 768px) {
+    .section-header { padding: 60px 20px 0; }
+  }
+
+  .section-number {
+    font-family: var(--condensed);
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--teal);
+    opacity: 0.3;
+    line-height: 1;
+  }
+
+  .section-title {
+    font-family: var(--condensed);
+    font-size: clamp(24px, 4vw, 40px);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .section-subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-left: auto;
+  }
+
+  /* === CROSS SECTION (TIMELINE) === */
+  .cross-section {
+    max-width: 1200px;
+    margin: 60px auto 0;
+    padding: 0 40px;
+  }
+
+  @media (max-width: 768px) {
+    .cross-section { padding: 0 20px; }
+  }
+
+  .layer {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 32px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--grid-line);
+    opacity: 0;
+    transform: translateY(16px);
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+  }
+
+  @media (max-width: 768px) {
+    .layer {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
+
+  .layer.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .layer::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--teal);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .layer:hover::before { opacity: 0.5; }
+
+  .layer-year {
+    font-family: var(--condensed);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--teal);
+    opacity: 0.7;
+    padding-left: 12px;
+  }
+
+  .layer-content h3 {
+    font-family: var(--condensed);
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .layer-content p {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.6;
+    max-width: 600px;
+  }
+
+  .layer-tag {
+    display: inline-block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--teal);
+    border: 1px solid var(--teal-dim);
+    padding: 2px 10px;
+    border-radius: 2px;
+    margin-top: 10px;
+    font-family: var(--condensed);
+  }
+
+  /* Incomplete layers */
+  .layer.incomplete {
+    border-bottom-style: dashed;
+    border-bottom-color: var(--dashed);
+  }
+
+  .layer.incomplete .layer-content h3 {
+    opacity: 0.3;
+  }
+
+  .layer.incomplete .layer-content p {
+    opacity: 0.15;
+  }
+
+  /* === STORY SECTION === */
+  .story-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 40px 0;
+  }
+
+  @media (max-width: 768px) {
+    .story-section { padding: 40px 20px 0; }
+  }
+
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 40px;
+  }
+
+  @media (max-width: 768px) {
+    .story-grid { grid-template-columns: 1fr; }
+  }
+
+  .story-panel {
+    border: 1px solid var(--grid-line-strong);
+    padding: 40px 32px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .story-panel.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .story-panel .sp-label {
+    font-family: var(--condensed);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--teal);
+    margin-bottom: 16px;
+  }
+
+  .story-panel h3 {
+    font-family: var(--condensed);
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .story-panel p {
+    font-size: 14px;
+    color: rgba(232, 228, 221, 0.6);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .story-panel.highlight {
+    border-color: var(--teal);
+    background: rgba(0, 212, 170, 0.03);
+  }
+
+  .story-panel.full-width {
+    grid-column: 1 / -1;
+  }
+
+  /* === CONNECT === */
+  .connect {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 120px 40px 0;
+  }
+
+  @media (max-width: 768px) {
+    .connect { padding: 60px 20px 0; }
+  }
+
+  .connect-grid {
+    display: flex;
+    gap: 2px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+
+  .connect-block {
+    border: 1px solid var(--dashed);
+    padding: 24px 32px;
+    flex: 1;
+    min-width: 180px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.3s;
+  }
+
+  .connect-block:hover {
+    border-color: var(--teal);
+    background: var(--teal-dim);
+  }
+
+  .connect-block .cb-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    font-family: var(--condensed);
+    margin-bottom: 8px;
+  }
+
+  .connect-block .cb-value {
+    font-family: var(--condensed);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  /* === FOOTER === */
+  footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 40px 40px;
+  }
+
+  @media (max-width: 768px) {
+    footer { padding: 40px 20px; }
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-top: 24px;
+    border-top: 1px solid var(--grid-line);
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: var(--condensed);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .footer-inner .expanding {
+    color: var(--teal);
+    opacity: 0.6;
+    font-style: italic;
+    text-transform: none;
+  }
+
+  /* === TOGGLE === */
+  .layer-toggle {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 100;
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--dashed);
+    background: var(--bg);
+  }
+
+  .layer-toggle button {
+    font-family: var(--condensed);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 10px 16px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .layer-toggle button.active {
+    background: var(--teal);
+    color: var(--bg);
+  }
+
+  .layer-toggle button:hover:not(.active) {
+    color: var(--teal);
+  }
+
+  /* Blueprint mode */
+  body.blueprint-mode .zone {
+    background: none !important;
+    border-style: dashed !important;
+    border-color: var(--dashed) !important;
+  }
+
+  body.blueprint-mode .zone-title,
+  body.blueprint-mode .zone-desc {
+    opacity: 0.15 !important;
+  }
+
+  body.blueprint-mode .zone-label {
+    opacity: 1;
+  }
+
+  body.blueprint-mode .zone::after {
+    content: attr(data-dimensions);
+    position: absolute;
+    bottom: 8px;
+    right: 12px;
+    font-size: 9px;
+    color: var(--teal);
+    opacity: 0.3;
+    font-family: var(--condensed);
+    letter-spacing: 0.05em;
+  }
+
+  body.blueprint-mode .layer-content h3,
+  body.blueprint-mode .layer-content p {
+    opacity: 0.1 !important;
+  }
+
+  body.blueprint-mode .layer-year { opacity: 1; }
+
+  body.blueprint-mode .story-panel h3,
+  body.blueprint-mode .story-panel p {
+    opacity: 0.08 !important;
+  }
+
+  body.blueprint-mode .story-panel .sp-label { opacity: 1; }
+
+  /* Transition for toggle */
+  .zone, .zone-title, .zone-desc, .layer-content h3, .layer-content p,
+  .story-panel h3, .story-panel p {
+    transition: all 0.6s ease;
+  }
+
+  /* --- CONCEPT LABEL --- */
+  .concept-label {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    font-family: var(--condensed);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--teal);
+    opacity: 0.4;
+    z-index: 100;
+    writing-mode: vertical-rl;
+  }
+</style>
+</head>
+<body>
+
+<div class="concept-label">Concept 2 / The Blueprint</div>
+
+<div class="page">
+  <header>
+    <div class="logo">Jayce <span>Simpson</span></div>
+    <nav>
+      <a href="#origin">Origin</a>
+      <a href="#build">Build</a>
+      <a href="#veyda">Veyda</a>
+      <a href="#connect">Connect</a>
+    </nav>
+  </header>
+
+  <!-- === ZONE MAP === -->
+  <div class="zone-map">
+    <div class="zone active" data-dimensions="4:3 · primary">
+      <div>
+        <div class="zone-label">Building</div>
+        <div class="zone-title">Veyda</div>
+        <div class="zone-desc">Tech-enabled integrative health. Five pillars. Personalized wellness launching in Los Angeles.</div>
+      </div>
+      <div class="zone-measure">CEO · 2024–present</div>
+    </div>
+
+    <div class="zone" data-dimensions="4:3 · ongoing">
+      <div>
+        <div class="zone-label">Serving</div>
+        <div class="zone-title">City of West Hollywood</div>
+        <div class="zone-desc">Digital Media Officer. Nearly a decade of award-winning civic innovation.</div>
+      </div>
+      <div class="zone-measure">2017–present · 10 years</div>
+    </div>
+
+    <div class="zone" data-dimensions="4:3 · agency">
+      <div>
+        <div class="zone-label">Creating</div>
+        <div class="zone-title">Modern Weird</div>
+        <div class="zone-desc">The IYKYK digital agency. Strategy, brand, technology architecture.</div>
+      </div>
+      <div class="zone-measure">Founder · Ongoing</div>
+    </div>
+
+    <div class="zone incomplete" data-dimensions="4:3 · undefined">
+      <div>
+        <div class="zone-label">What's Next</div>
+        <div class="zone-title">Expanding</div>
+        <div class="zone-desc">This zone is under construction. The plans are being drawn.</div>
+      </div>
+      <div class="zone-measure">?? · TBD</div>
+    </div>
+  </div>
+
+  <!-- === ORIGIN === -->
+  <div class="section-header" id="origin">
+    <div class="section-number">01</div>
+    <div class="section-title">Origin</div>
+    <div class="section-subtitle">San Luis Obispo → Los Angeles</div>
+  </div>
+
+  <div class="cross-section">
+    <div class="layer">
+      <div class="layer-year">~1996–2014</div>
+      <div class="layer-content">
+        <h3>Foundation</h3>
+        <p>Rural California. Raised animals for county fair. Father co-founded Braxton Technologies (DoD software). Grandfather: Air Force Chief Master Sergeant, Pentagon, rocket propulsion. Technology was the family language.</p>
+        <span class="layer-tag">SLO County</span>
+      </div>
+    </div>
+    <div class="layer">
+      <div class="layer-year">2014–2015</div>
+      <div class="layer-content">
+        <h3>First Startup</h3>
+        <p>Co-founded Vection Group with his father during the iOS app boom. Economics Student of the Year. Leadership clubs. Already building while still in high school.</p>
+        <span class="layer-tag">Vection Group</span>
+      </div>
+    </div>
+    <div class="layer">
+      <div class="layer-year">2015–2017</div>
+      <div class="layer-content">
+        <h3>The Gores Era</h3>
+        <p>Moved to LA for college, withdrew within a month. Co-founded Voyce App — funded by the Gores family. Office in the Gores Group building, Beverly Hills. Learning from world-class dealmakers at 19.</p>
+        <span class="layer-tag">Voyce App</span>
+      </div>
+    </div>
+    <div class="layer">
+      <div class="layer-year">2017–Now</div>
+      <div class="layer-content">
+        <h3>West Hollywood</h3>
+        <p>Digital Media Officer for one of the most progressive cities in the world. Countless awards. Elected to 4 consecutive AFSCME Executive Board terms representing 200+ employees.</p>
+        <span class="layer-tag">Civic Innovation</span>
+      </div>
+    </div>
+    <div class="layer">
+      <div class="layer-year">2021–2023</div>
+      <div class="layer-content">
+        <h3>Consulting Arc</h3>
+        <p>Director of Brand & Marketing at Monarch Athletic Club. Digital Strategy Consultant at Noble 33 — launched Casa Madera, audited infrastructure across Toca Madera, Sparrow, Cafe Fig. Numerous engagements across industries.</p>
+        <span class="layer-tag">Modern Weird</span>
+      </div>
+    </div>
+    <div class="layer">
+      <div class="layer-year">2024–Now</div>
+      <div class="layer-content">
+        <h3>Veyda</h3>
+        <p>Co-Founded. Progressed VP → President → CEO. Tech-enabled integrative health. Five pillars of personalized, medically-backed wellness. First flagship health club planned for LA.</p>
+        <span class="layer-tag">Current Focus</span>
+      </div>
+    </div>
+    <div class="layer incomplete">
+      <div class="layer-year">????</div>
+      <div class="layer-content">
+        <h3>Next layer under construction</h3>
+        <p>The foundation continues downward. Plans are being drawn.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- === THE WHY === -->
+  <div class="section-header" id="veyda">
+    <div class="section-number">02</div>
+    <div class="section-title">The Why</div>
+    <div class="section-subtitle">Why Veyda exists</div>
+  </div>
+
+  <div class="story-section">
+    <div class="story-grid">
+      <div class="story-panel highlight">
+        <div class="sp-label">The Crisis</div>
+        <h3>Mom's cerebral aneurysm</h3>
+        <p>In his early twenties, Jayce found his mother just before she would have died. Airlifted to Santa Barbara. Three months hospitalized. Severity 4 of 4 — she wasn't expected to survive. He handled everything: insurance, care coordination, every decision. She's now ~95% recovered. The experience exposed how broken the healthcare system truly is.</p>
+      </div>
+      <div class="story-panel">
+        <div class="sp-label">The Fallout</div>
+        <h3>Personal health spiral</h3>
+        <p>Compounded by the stress and COVID isolation: gained 45 lbs, became pre-diabetic, diagnosed with obstructive sleep apnea and asthma. Spent 2–3 years trying to get healthy. Found the wellness space hopelessly fragmented, contradictory, and full of misinformation.</p>
+      </div>
+      <div class="story-panel full-width highlight">
+        <div class="sp-label">The Conviction</div>
+        <h3>Two broken experiences → One platform</h3>
+        <p>Navigating a broken healthcare system for his mother. Failing to find coherent wellness guidance for himself. These dual experiences converged into what he believes is the most revolutionary, personalized lifestyle integration platform: Veyda. Technology that closes the gap between what healthcare is and what it should be.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- === CONNECT === -->
+  <div class="section-header" id="connect">
+    <div class="section-number">03</div>
+    <div class="section-title">Connect</div>
+  </div>
+
+  <div class="connect">
+    <div class="connect-grid">
+      <a class="connect-block" href="https://www.linkedin.com/in/jaycesimpson/">
+        <div class="cb-label">LinkedIn</div>
+        <div class="cb-value">jaycesimpson</div>
+      </a>
+      <a class="connect-block" href="#">
+        <div class="cb-label">Instagram</div>
+        <div class="cb-value">@jaycesimpson1</div>
+      </a>
+      <a class="connect-block" href="#">
+        <div class="cb-label">X / Twitter</div>
+        <div class="cb-value">@jaycesimpson1</div>
+      </a>
+      <a class="connect-block" href="mailto:hello@jaycesimpson.com">
+        <div class="cb-label">Email</div>
+        <div class="cb-value">hello@jaycesimpson.com</div>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <span>Jayce Simpson — 2026</span>
+      <span class="expanding">Expanding ↓</span>
+    </div>
+  </footer>
+</div>
+
+<!-- Layer Toggle -->
+<div class="layer-toggle">
+  <button class="active" id="btn-rendered" onclick="setMode('rendered')">Rendered</button>
+  <button id="btn-blueprint" onclick="setMode('blueprint')">Blueprint</button>
+</div>
+
+<script>
+  function setMode(mode) {
+    if (mode === 'blueprint') {
+      document.body.classList.add('blueprint-mode');
+      document.getElementById('btn-blueprint').classList.add('active');
+      document.getElementById('btn-rendered').classList.remove('active');
+    } else {
+      document.body.classList.remove('blueprint-mode');
+      document.getElementById('btn-rendered').classList.add('active');
+      document.getElementById('btn-blueprint').classList.remove('active');
+    }
+  }
+
+  // Intersection Observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.layer, .story-panel').forEach(el => observer.observe(el));
+
+  // Zone hover — show construction marks
+  document.querySelectorAll('.zone').forEach(zone => {
+    zone.addEventListener('mouseenter', () => {
+      zone.style.transform = 'scale(1.01)';
+    });
+    zone.addEventListener('mouseleave', () => {
+      zone.style.transform = 'scale(1)';
+    });
+  });
+</script>
+</body>
+</html>

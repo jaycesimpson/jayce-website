@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jayce Simpson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0A0A;
+    --desktop-bg: #111113;
+    --window-bg: rgba(22, 22, 26, 0.85);
+    --window-border: rgba(255, 255, 255, 0.06);
+    --window-shadow: 0 24px 80px rgba(0, 0, 0, 0.6), 0 8px 24px rgba(0, 0, 0, 0.4);
+    --glass: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --text: #E8E4DD;
+    --text-soft: rgba(232, 228, 221, 0.7);
+    --text-muted: rgba(232, 228, 221, 0.35);
+    --text-ghost: rgba(232, 228, 221, 0.12);
+    --accent: #D4A843;
+    --accent-dim: rgba(212, 168, 67, 0.15);
+    --teal: #00D4AA;
+    --red: #ff5f57;
+    --yellow: #febc2e;
+    --green: #28c840;
+    --serif: 'Newsreader', Georgia, serif;
+    --sans: 'Space Grotesk', -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+    --hand: 'Caveat', cursive;
+    --radius: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { font-size: 15px; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    user-select: none;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  /* === DESKTOP === */
+  .desktop {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: var(--desktop-bg);
+    overflow: hidden;
+  }
+
+  /* Subtle gradient overlay */
+  .desktop::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 20%, rgba(212, 168, 67, 0.03) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 80%, rgba(0, 212, 170, 0.02) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Grid dots background */
+  .desktop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* === MENU BAR === */
+  .menubar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 32px;
+    background: rgba(30, 30, 34, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    z-index: 1000;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .menubar-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .menubar-logo {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.01em;
+  }
+
+  .menubar-item {
+    color: var(--text-soft);
+    font-size: 12.5px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .menubar-item:hover { color: var(--text); }
+
+  .menubar-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 12px;
+    color: var(--text-soft);
+  }
+
+  .menubar-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* === WINDOWS === */
+  .window {
+    position: absolute;
+    background: var(--window-bg);
+    backdrop-filter: blur(40px) saturate(150%);
+    -webkit-backdrop-filter: blur(40px) saturate(150%);
+    border: 1px solid var(--window-border);
+    border-radius: var(--radius);
+    box-shadow: var(--window-shadow);
+    z-index: 10;
+    overflow: hidden;
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+    animation: windowOpen 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    display: flex;
+    flex-direction: column;
+  }
+
+  @keyframes windowOpen {
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .window:nth-child(2) { animation-delay: 0.1s; }
+  .window:nth-child(3) { animation-delay: 0.2s; }
+  .window:nth-child(4) { animation-delay: 0.35s; }
+  .window:nth-child(5) { animation-delay: 0.5s; }
+  .window:nth-child(6) { animation-delay: 0.65s; }
+
+  /* Title bar */
+  .titlebar {
+    height: 40px;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    background: rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    cursor: default;
+    gap: 8px;
+  }
+
+  .traffic-lights {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+  }
+
+  .light {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    transition: filter 0.2s;
+  }
+
+  .light-red { background: var(--red); }
+  .light-yellow { background: var(--yellow); }
+  .light-green { background: var(--green); }
+
+  .window:not(:hover) .light {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .titlebar-text {
+    flex: 1;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    margin-right: 48px; /* offset for traffic lights centering */
+  }
+
+  /* Window content */
+  .window-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.08) transparent;
+  }
+
+  .window-content::-webkit-scrollbar { width: 6px; }
+  .window-content::-webkit-scrollbar-track { background: transparent; }
+  .window-content::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 3px; }
+
+  /* === WINDOW: ABOUT (Main/Largest) === */
+  .w-about {
+    top: 48px;
+    left: 40px;
+    width: 520px;
+    height: 520px;
+  }
+
+  .about-greeting {
+    font-family: var(--hand);
+    font-size: 22px;
+    color: var(--accent);
+    margin-bottom: 8px;
+    opacity: 0.8;
+  }
+
+  .about-name {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+
+  .about-bio {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-soft);
+    font-weight: 300;
+  }
+
+  .about-bio strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .about-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .about-tag {
+    font-size: 11px;
+    font-family: var(--mono);
+    padding: 4px 12px;
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  .about-tag.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  /* Social row */
+  .social-row {
+    display: flex;
+    gap: 16px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  .social-link {
+    font-size: 12px;
+    font-family: var(--mono);
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    font-weight: 300;
+  }
+
+  .social-link:hover { color: var(--accent); }
+
+  /* === WINDOW: VEYDA === */
+  .w-veyda {
+    top: 62px;
+    left: 580px;
+    width: 420px;
+    height: 340px;
+  }
+
+  .veyda-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--teal);
+    background: rgba(0, 212, 170, 0.08);
+    border: 1px solid rgba(0, 212, 170, 0.15);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+
+  .veyda-badge .vb-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--teal);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .veyda-title {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 400;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .veyda-desc {
+    font-size: 13.5px;
+    color: var(--text-soft);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .veyda-pillars {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .pillar {
+    font-size: 11px;
+    font-family: var(--mono);
+    color: var(--text-ghost);
+    padding: 6px 10px;
+    border: 1px dashed rgba(255, 255, 255, 0.06);
+    border-radius: 4px;
+    font-weight: 300;
+  }
+
+  /* === WINDOW: TIMELINE === */
+  .w-timeline {
+    top: 280px;
+    left: 580px;
+    width: 420px;
+    height: 330px;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    transition: background 0.2s;
+    margin: 0 -24px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .timeline-item:hover {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .timeline-item:last-child { border-bottom: none; }
+
+  .ti-year {
+    font-size: 12px;
+    font-family: var(--mono);
+    color: var(--accent);
+    opacity: 0.6;
+    font-weight: 300;
+    padding-top: 2px;
+  }
+
+  .ti-title {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 3px;
+    letter-spacing: -0.01em;
+  }
+
+  .ti-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .ti-current .ti-title { color: var(--teal); }
+
+  /* === WINDOW: THE STORY (handwritten notes) === */
+  .w-story {
+    top: 140px;
+    left: 1020px;
+    width: 340px;
+    height: 400px;
+  }
+
+  .w-story .window-content {
+    background: linear-gradient(180deg, rgba(212, 168, 67, 0.02) 0%, transparent 40%);
+  }
+
+  .story-handwritten {
+    font-family: var(--hand);
+    font-size: 19px;
+    color: var(--text-soft);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .story-handwritten .hl {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(212, 168, 67, 0.3);
+  }
+
+  .story-typed {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  .story-annotation {
+    font-family: var(--hand);
+    font-size: 15px;
+    color: var(--accent);
+    opacity: 0.5;
+    margin-top: 16px;
+    transform: rotate(-1deg);
+    display: inline-block;
+  }
+
+  /* === WINDOW: NOW PLAYING / STATUS === */
+  .w-status {
+    bottom: 90px;
+    left: 40px;
+    width: 260px;
+    height: 180px;
+  }
+
+  .status-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    font-size: 12px;
+  }
+
+  .status-item:last-child { border-bottom: none; }
+
+  .status-key {
+    font-family: var(--mono);
+    color: var(--text-muted);
+    font-weight: 300;
+    font-size: 11px;
+  }
+
+  .status-val {
+    color: var(--text-soft);
+    font-weight: 400;
+    font-size: 12px;
+  }
+
+  .status-val.loc { color: var(--teal); opacity: 0.8; }
+
+  /* === WINDOW: DRAFT / IN PROGRESS === */
+  .w-draft {
+    bottom: 90px;
+    left: 320px;
+    width: 300px;
+    height: 200px;
+  }
+
+  .w-draft .titlebar {
+    border-bottom-style: dashed;
+    border-bottom-color: rgba(255, 255, 255, 0.06);
+  }
+
+  .draft-content {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: rgba(232, 228, 221, 0.2);
+    line-height: 2;
+    font-weight: 300;
+  }
+
+  .draft-content .cursor {
+    display: inline-block;
+    width: 7px;
+    height: 15px;
+    background: var(--accent);
+    opacity: 0.5;
+    animation: blink 1s step-end infinite;
+    vertical-align: middle;
+    margin-left: 2px;
+  }
+
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .draft-content .redline {
+    text-decoration: line-through;
+    color: rgba(139, 64, 73, 0.5);
+  }
+
+  .draft-content .insertion {
+    color: var(--accent);
+    opacity: 0.4;
+  }
+
+  /* === DOCK === */
+  .dock {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    padding: 6px 10px;
+    background: rgba(40, 40, 48, 0.55);
+    backdrop-filter: blur(30px) saturate(130%);
+    -webkit-backdrop-filter: blur(30px) saturate(130%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    z-index: 1000;
+  }
+
+  .dock-item {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  .dock-item:hover {
+    transform: translateY(-8px) scale(1.15);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  /* Dock dot indicator (open) */
+  .dock-item.open::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--text-muted);
+  }
+
+  /* Dock tooltip */
+  .dock-item::before {
+    content: attr(data-label);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--text);
+    background: rgba(30, 30, 34, 0.9);
+    backdrop-filter: blur(12px);
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
+  }
+
+  .dock-item:hover::before { opacity: 1; }
+
+  .dock-separator {
+    width: 1px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.08);
+    margin: 0 4px;
+    align-self: center;
+  }
+
+  /* Dock icon colors */
+  .dock-icon { line-height: 1; }
+  .di-about { color: var(--accent); }
+  .di-veyda { color: var(--teal); }
+  .di-timeline { color: var(--text-soft); }
+  .di-story { color: #ff9f9f; }
+  .di-status { color: #8f8fff; }
+  .di-draft { color: var(--text-muted); }
+  .di-linkedin { color: #0a66c2; }
+  .di-ig { color: #e1306c; }
+  .di-x { color: var(--text-soft); }
+
+  /* === DESKTOP ICON (sticky note style) === */
+  .desktop-note {
+    position: absolute;
+    top: 56px;
+    right: 40px;
+    width: 180px;
+    padding: 16px;
+    background: rgba(212, 168, 67, 0.06);
+    border: 1px dashed rgba(212, 168, 67, 0.15);
+    border-radius: 4px;
+    z-index: 5;
+    transform: rotate(1.5deg);
+    opacity: 0;
+    animation: noteIn 0.6s 1s ease forwards;
+  }
+
+  @keyframes noteIn {
+    to { opacity: 1; }
+  }
+
+  .desktop-note p {
+    font-family: var(--hand);
+    font-size: 16px;
+    color: var(--accent);
+    line-height: 1.5;
+    opacity: 0.7;
+  }
+
+  .desktop-note .dn-sig {
+    font-size: 14px;
+    opacity: 0.4;
+    margin-top: 8px;
+  }
+
+  /* === MOBILE === */
+  @media (max-width: 1100px) {
+    body { overflow-y: auto; overflow-x: hidden; }
+    .desktop { height: auto; min-height: 100vh; padding-bottom: 80px; }
+    .desktop::after { display: none; }
+
+    .window {
+      position: relative !important;
+      top: auto !important;
+      left: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      width: calc(100% - 32px) !important;
+      height: auto !important;
+      margin: 8px 16px;
+      max-height: none;
+    }
+
+    .window:first-of-type { margin-top: 48px; }
+
+    .window-content { max-height: none; }
+
+    .dock {
+      position: fixed;
+      bottom: 8px;
+    }
+
+    .desktop-note {
+      position: relative;
+      top: auto !important;
+      right: auto !important;
+      margin: 8px 16px;
+      width: calc(100% - 32px);
+      transform: none;
+    }
+
+    .menubar { position: fixed; }
+  }
+
+  @media (max-width: 600px) {
+    .dock-item { width: 40px; height: 40px; font-size: 18px; }
+    .dock { gap: 4px; padding: 4px 8px; border-radius: 14px; }
+    .dock-separator { height: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="desktop">
+
+  <!-- MENU BAR -->
+  <div class="menubar">
+    <div class="menubar-left">
+      <span class="menubar-logo">JS</span>
+      <span class="menubar-item">About</span>
+      <span class="menubar-item">Work</span>
+      <span class="menubar-item">Connect</span>
+    </div>
+    <div class="menubar-right">
+      <div class="menubar-status">
+        <div class="status-dot"></div>
+        <span>Building</span>
+      </div>
+      <span id="menubar-time"></span>
+    </div>
+  </div>
+
+  <!-- DESKTOP NOTE -->
+  <div class="desktop-note">
+    <p>This site is a workspace, not a finished product. Some windows are still being written.</p>
+    <p class="dn-sig">— J</p>
+  </div>
+
+  <!-- WINDOW: ABOUT -->
+  <div class="window w-about" id="win-about">
+    <div class="titlebar">
+      <div class="traffic-lights">
+        <div class="light light-red"></div>
+        <div class="light light-yellow"></div>
+        <div class="light light-green"></div>
+      </div>
+      <div class="titlebar-text">About — jaycesimpson.com</div>
+    </div>
+    <div class="window-content">
+      <div class="about-greeting">hey, i'm</div>
+      <h1 class="about-name">Jayce Simpson</h1>
+      <p class="about-bio">
+        I build <strong>digital systems that make complex things feel simple</strong>. Currently the CEO of <strong>Veyda</strong> — a tech-enabled integrative health platform launching in Los Angeles. For nearly a decade, I've been the Digital Media Officer for the <strong>City of West Hollywood</strong>, one of the most innovative cities in the world. I also founded <strong>Modern Weird</strong>, a digital agency for the ones who know.
+      </p>
+      <p class="about-bio" style="margin-top: 14px;">
+        Before all of that: co-founded startups, got funded by the Gores family at 19, dropped out of college in a month, consulted for hospitality groups and athletic clubs, and grew up in a family where tech wasn't a career — it was the dinner conversation.
+      </p>
+      <div class="about-tags">
+        <span class="about-tag active">CEO, Veyda</span>
+        <span class="about-tag">Digital Media Officer, WeHo</span>
+        <span class="about-tag">Modern Weird</span>
+        <span class="about-tag">Tech Entrepreneur</span>
+        <span class="about-tag">Los Angeles</span>
+      </div>
+      <div class="social-row">
+        <a class="social-link" href="https://www.linkedin.com/in/jaycesimpson/">LinkedIn →</a>
+        <a class="social-link" href="#">@jaycesimpson1</a>
+        <a class="social-link" href="#">X / Twitter</a>
+        <a class="social-link" href="mailto:hello@jaycesimpson.com">Email</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- WINDOW: VEYDA -->
+  <div class="window w-veyda" id="win-veyda">
+    <div class="titlebar">
+      <div class="traffic-lights">
+        <div class="light light-red"></div>
+        <div class="light light-yellow"></div>
+        <div class="light light-green"></div>
+      </div>
+      <div class="titlebar-text">Veyda</div>
+    </div>
+    <div class="window-content">
+      <div class="veyda-badge"><div class="vb-dot"></div> Pre-Launch</div>
+      <h2 class="veyda-title">The future of integrative health</h2>
+      <p class="veyda-desc">
+        A tech-enabled platform built on five pillars of personalized, medically-backed wellness. Born from personal crisis. Built on the conviction that health shouldn't require a PhD to navigate.
+      </p>
+      <p class="veyda-desc" style="margin-top: 10px;">
+        First flagship health club planned for Los Angeles.
+      </p>
+      <div class="veyda-pillars">
+        <span class="pillar">pillar 01</span>
+        <span class="pillar">pillar 02</span>
+        <span class="pillar">pillar 03</span>
+        <span class="pillar">pillar 04</span>
+        <span class="pillar">pillar 05</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- WINDOW: TIMELINE -->
+  <div class="window w-timeline" id="win-timeline">
+    <div class="titlebar">
+      <div class="traffic-lights">
+        <div class="light light-red"></div>
+        <div class="light light-yellow"></div>
+        <div class="light light-green"></div>
+      </div>
+      <div class="titlebar-text">Career.log</div>
+    </div>
+    <div class="window-content" style="padding: 0;">
+      <div class="timeline-item ti-current">
+        <div class="ti-year">2024–</div>
+        <div>
+          <div class="ti-title">Veyda — CEO</div>
+          <div class="ti-desc">Tech-enabled integrative health. VP → President → CEO.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="ti-year">2017–</div>
+        <div>
+          <div class="ti-title">City of West Hollywood</div>
+          <div class="ti-desc">Digital Media Officer. 4x AFSCME board. 200+ employees.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="ti-year">2021–23</div>
+        <div>
+          <div class="ti-title">Monarch / Noble 33 / Agency</div>
+          <div class="ti-desc">Brand, marketing, digital strategy, tech architecture.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="ti-year">2015–17</div>
+        <div>
+          <div class="ti-title">Voyce App — Gores Family</div>
+          <div class="ti-desc">Co-founded. Beverly Hills. Funded at 19.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="ti-year">2014–20</div>
+        <div>
+          <div class="ti-title">Vection Group — CPO</div>
+          <div class="ti-desc">iOS-era startup. Co-founded with dad.</div>
+        </div>
+      </div>
+      <div class="timeline-item" style="opacity: 0.3; border-bottom: none;">
+        <div class="ti-year">~1996</div>
+        <div>
+          <div class="ti-title">Boot sequence</div>
+          <div class="ti-desc">SLO County. Animals. Computers. Curiosity.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WINDOW: STORY (handwritten) -->
+  <div class="window w-story" id="win-story">
+    <div class="titlebar">
+      <div class="traffic-lights">
+        <div class="light light-red"></div>
+        <div class="light light-yellow"></div>
+        <div class="light light-green"></div>
+      </div>
+      <div class="titlebar-text">The Why — Draft</div>
+    </div>
+    <div class="window-content">
+      <div class="story-handwritten">
+        I found my mom minutes before she would have died. <span class="hl">Cerebral aneurysm</span>. Severity 4 of 4. She wasn't expected to survive.
+      </div>
+      <div class="story-handwritten">
+        I was in my early twenties, handling <span class="hl">everything</span> — insurance, care, decisions — while my own life was falling apart.
+      </div>
+      <div class="story-handwritten">
+        She's 95% recovered now. But that experience <span class="hl">cracked something open</span>.
+      </div>
+      <div class="story-typed">
+        After that, my own health collapsed. 45 lbs gained. Pre-diabetic. Sleep apnea. Asthma. I spent years trying to get healthy and found the wellness space hopelessly fragmented, full of contradiction and misinformation.
+      </div>
+      <div class="story-typed" style="margin-top: 12px;">
+        Two broken experiences → one conviction → <strong style="color: var(--teal);">Veyda</strong>.
+      </div>
+      <div class="story-annotation">^ this is the real origin story — J</div>
+    </div>
+  </div>
+
+  <!-- WINDOW: STATUS -->
+  <div class="window w-status" id="win-status">
+    <div class="titlebar">
+      <div class="traffic-lights">
+        <div class="light light-red"></div>
+        <div class="light light-yellow"></div>
+        <div class="light light-green"></div>
+      </div>
+      <div class="titlebar-text">Status</div>
+    </div>
+    <div class="window-content" style="padding: 16px 20px;">
+      <div class="status-item">
+        <span class="status-key">location</span>
+        <span class="status-val loc">Los Angeles, CA</span>
+      </div>
+      <div class="status-item">
+        <span class="status-key">current</span>
+        <span class="status-val">Building Veyda</span>
+      </div>
+      <div class="status-item">
+        <span class="status-key">role</span>
+        <span class="status-val">CEO</span>
+      </div>
+      <div class="status-item">
+        <span class="status-key">status</span>
+        <span class="status-val" style="color: var(--teal);">● Online</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- WINDOW: DRAFT (in progress) -->
+  <div class="window w-draft" id="win-draft">
+    <div class="titlebar">
+      <div class="traffic-lights">
+        <div class="light light-red"></div>
+        <div class="light light-yellow"></div>
+        <div class="light light-green"></div>
+      </div>
+      <div class="titlebar-text">untitled-next.md</div>
+    </div>
+    <div class="window-content">
+      <div class="draft-content">
+        <span class="redline">## What comes next</span><br>
+        <span class="insertion">// still forming</span><br><br>
+        the next chapter involves health,<br>
+        technology, los angeles, and the<br>
+        belief that systems should serve<br>
+        the people who use them<span class="cursor"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOCK -->
+  <div class="dock">
+    <div class="dock-item open" data-label="About" onclick="focusWindow('win-about')">
+      <span class="dock-icon di-about">◉</span>
+    </div>
+    <div class="dock-item open" data-label="Veyda" onclick="focusWindow('win-veyda')">
+      <span class="dock-icon di-veyda">◈</span>
+    </div>
+    <div class="dock-item open" data-label="Timeline" onclick="focusWindow('win-timeline')">
+      <span class="dock-icon di-timeline">▤</span>
+    </div>
+    <div class="dock-item open" data-label="The Why" onclick="focusWindow('win-story')">
+      <span class="dock-icon di-story">♡</span>
+    </div>
+    <div class="dock-item open" data-label="Status" onclick="focusWindow('win-status')">
+      <span class="dock-icon di-status">◎</span>
+    </div>
+    <div class="dock-item open" data-label="Draft" onclick="focusWindow('win-draft')">
+      <span class="dock-icon di-draft">✎</span>
+    </div>
+    <div class="dock-separator"></div>
+    <a class="dock-item" data-label="LinkedIn" href="https://www.linkedin.com/in/jaycesimpson/" target="_blank">
+      <span class="dock-icon di-linkedin">in</span>
+    </a>
+    <a class="dock-item" data-label="Instagram" href="#" target="_blank">
+      <span class="dock-icon di-ig">◐</span>
+    </a>
+    <a class="dock-item" data-label="X / Twitter" href="#" target="_blank">
+      <span class="dock-icon di-x">𝕏</span>
+    </a>
+  </div>
+
+</div>
+
+<script>
+  // Clock
+  function updateTime() {
+    const now = new Date();
+    const h = now.getHours();
+    const m = now.getMinutes().toString().padStart(2, '0');
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    const h12 = h % 12 || 12;
+    document.getElementById('menubar-time').textContent = `${h12}:${m} ${ampm}`;
+  }
+  updateTime();
+  setInterval(updateTime, 30000);
+
+  // Window focus (z-index management)
+  let topZ = 20;
+  function focusWindow(id) {
+    const win = document.getElementById(id);
+    if (win) {
+      topZ++;
+      win.style.zIndex = topZ;
+      // Subtle scale bounce
+      win.style.transform = 'scale(1.01)';
+      setTimeout(() => { win.style.transform = 'scale(1)'; }, 150);
+    }
+  }
+
+  // Click to focus
+  document.querySelectorAll('.window').forEach(win => {
+    win.addEventListener('mousedown', () => {
+      topZ++;
+      win.style.zIndex = topZ;
+    });
+  });
+
+  // Make windows draggable
+  document.querySelectorAll('.titlebar').forEach(titlebar => {
+    let isDragging = false;
+    let startX, startY, origLeft, origTop;
+    const win = titlebar.parentElement;
+
+    titlebar.addEventListener('mousedown', (e) => {
+      if (e.target.classList.contains('light')) return;
+      isDragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      const rect = win.getBoundingClientRect();
+      origLeft = rect.left;
+      origTop = rect.top;
+      topZ++;
+      win.style.zIndex = topZ;
+      win.style.transition = 'none';
+      document.body.style.cursor = 'grabbing';
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      win.style.left = (origLeft + dx) + 'px';
+      win.style.top = (origTop + dy) + 'px';
+      win.style.right = 'auto';
+      win.style.bottom = 'auto';
+    });
+
+    document.addEventListener('mouseup', () => {
+      if (isDragging) {
+        isDragging = false;
+        win.style.transition = '';
+        document.body.style.cursor = '';
+      }
+    });
+  });
+</script>
+</body>
+</html>

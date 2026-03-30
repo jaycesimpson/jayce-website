@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concept 3: The Signal — Jayce Simpson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,300;1,14..32,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000000;
+    --text: #FFFFFF;
+    --text-soft: rgba(255, 255, 255, 0.7);
+    --text-muted: rgba(255, 255, 255, 0.35);
+    --text-ghost: rgba(255, 255, 255, 0.12);
+    --signal: #FFD4A0;
+    --signal-dim: rgba(255, 212, 160, 0.08);
+    --signal-glow: rgba(255, 212, 160, 0.3);
+    --sans: 'Inter', -apple-system, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--signal);
+    color: var(--bg);
+  }
+
+  /* --- HEADER --- */
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 24px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    mix-blend-mode: difference;
+  }
+
+  @media (max-width: 768px) {
+    header { padding: 16px 20px; }
+  }
+
+  .name {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  nav a {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-muted);
+    text-decoration: none;
+    margin-left: 28px;
+    letter-spacing: 0.04em;
+    transition: color 0.3s;
+  }
+
+  nav a:hover { color: var(--signal); }
+
+  /* --- HERO --- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 40px;
+    max-width: 900px;
+  }
+
+  @media (max-width: 768px) {
+    .hero { padding: 0 20px; }
+  }
+
+  .hero-name {
+    font-size: clamp(48px, 10vw, 120px);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeIn 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+
+  .hero-name span {
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: clamp(16px, 2vw, 20px);
+    font-weight: 300;
+    color: var(--text-muted);
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeIn 1.2s 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+
+  .rotating-text {
+    display: inline-block;
+    color: var(--signal);
+    position: relative;
+    min-width: 200px;
+  }
+
+  .rotating-text .word {
+    position: absolute;
+    left: 0;
+    white-space: nowrap;
+    opacity: 0;
+    animation: rotateWord 10s infinite;
+  }
+
+  .rotating-text .word:nth-child(1) { animation-delay: 0s; }
+  .rotating-text .word:nth-child(2) { animation-delay: 2.5s; }
+  .rotating-text .word:nth-child(3) { animation-delay: 5s; }
+  .rotating-text .word:nth-child(4) { animation-delay: 7.5s; }
+
+  @keyframes rotateWord {
+    0%, 5% { opacity: 0; transform: translateY(8px); }
+    10%, 20% { opacity: 1; transform: translateY(0); }
+    25%, 100% { opacity: 0; transform: translateY(-8px); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Signal indicator */
+  .signal-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--signal);
+    margin-top: 48px;
+    box-shadow: 0 0 20px var(--signal-glow);
+    animation: signalPulse 3s ease-in-out infinite;
+    opacity: 0;
+    animation: fadeIn 1s 0.8s forwards, signalPulse 3s 1.8s ease-in-out infinite;
+  }
+
+  @keyframes signalPulse {
+    0%, 100% { box-shadow: 0 0 20px var(--signal-glow); opacity: 1; }
+    50% { box-shadow: 0 0 40px var(--signal-glow), 0 0 80px var(--signal-dim); opacity: 0.7; }
+  }
+
+  /* --- SECTIONS --- */
+  .signal-section {
+    padding: 0 40px;
+    max-width: 900px;
+    margin: 0 auto;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  @media (max-width: 768px) {
+    .signal-section { padding: 0 20px; min-height: 60vh; }
+  }
+
+  .statement {
+    font-size: clamp(28px, 4.5vw, 52px);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-bottom: 32px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .statement.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .context {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--text-soft);
+    line-height: 1.8;
+    max-width: 600px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1s 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .context.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .context strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* Resolution states */
+  .resolving-1 .statement {
+    color: rgba(255, 255, 255, 0.25);
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.08);
+  }
+
+  .resolving-2 .statement {
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .resolving-3 .statement {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .resolved .statement {
+    color: var(--text);
+  }
+
+  /* --- SIGNAL TIMELINE --- */
+  .signal-timeline {
+    padding: 120px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 768px) {
+    .signal-timeline { padding: 60px 20px; }
+  }
+
+  .timeline-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    margin-bottom: 48px;
+  }
+
+  .signal-wave {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+
+  .signal-wave::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--signal-dim), var(--signal-glow), var(--signal-dim));
+  }
+
+  .wave-point {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 24px;
+    padding: 32px 0;
+    position: relative;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .wave-point.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .wave-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--signal);
+    margin-top: 6px;
+    transition: all 0.3s;
+    box-shadow: 0 0 0 rgba(255, 212, 160, 0);
+  }
+
+  .wave-point:hover .wave-dot {
+    box-shadow: 0 0 20px var(--signal-glow);
+    transform: scale(1.3);
+  }
+
+  .wave-point .wp-year {
+    font-size: 12px;
+    color: var(--signal);
+    opacity: 0.7;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+
+  .wave-point h3 {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+
+  .wave-point p {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.7;
+    max-width: 500px;
+  }
+
+  .wave-point:hover p { color: var(--text-soft); }
+
+  /* future points */
+  .wave-point.future .wave-dot {
+    background: none;
+    border: 1px solid var(--signal);
+    opacity: 0.3;
+  }
+
+  .wave-point.future h3 { opacity: 0.2; }
+  .wave-point.future p { opacity: 0.1; }
+
+  /* --- STORY MOMENT --- */
+  .story-moment {
+    padding: 0 40px;
+    max-width: 700px;
+    margin: 0 auto;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  @media (max-width: 768px) {
+    .story-moment { padding: 0 20px; min-height: 60vh; }
+  }
+
+  .story-moment blockquote {
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--text-soft);
+    border-left: 2px solid var(--signal);
+    padding-left: 24px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .story-moment blockquote.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .story-moment .story-note {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 24px;
+    font-weight: 300;
+    opacity: 0;
+    transition: all 1s 0.3s ease;
+  }
+
+  .story-moment blockquote.visible + .story-note {
+    opacity: 1;
+  }
+
+  /* --- CONNECT --- */
+  .connect-section {
+    padding: 120px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 768px) {
+    .connect-section { padding: 60px 20px; }
+  }
+
+  .connect-title {
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin-bottom: 40px;
+    opacity: 0.85;
+  }
+
+  .connect-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .connect-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.3s;
+  }
+
+  .connect-link:hover {
+    padding-left: 12px;
+    border-bottom-color: var(--signal);
+  }
+
+  .connect-link .cl-platform {
+    font-size: 15px;
+    font-weight: 400;
+  }
+
+  .connect-link .cl-handle {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 300;
+    transition: color 0.3s;
+  }
+
+  .connect-link:hover .cl-handle { color: var(--signal); }
+
+  /* --- FOOTER --- */
+  footer {
+    padding: 80px 40px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 768px) {
+    footer { padding: 40px 20px; }
+  }
+
+  /* Closing signal — translucent, forward-looking */
+  .closing-signal {
+    font-size: clamp(20px, 3vw, 32px);
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.1);
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+    margin-bottom: 60px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: all 1s ease;
+  }
+
+  .closing-signal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .footer-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+  }
+
+  .footer-signal {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .footer-signal .mini-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--signal);
+    animation: signalPulse 3s ease-in-out infinite;
+  }
+
+  /* --- CONCEPT LABEL --- */
+  .concept-label {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--signal);
+    opacity: 0.3;
+    z-index: 100;
+    writing-mode: vertical-rl;
+  }
+
+  /* --- SMOOTH SCROLL PROGRESS --- */
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 1px;
+    background: var(--signal);
+    z-index: 200;
+    transition: width 0.1s linear;
+    opacity: 0.5;
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="concept-label">Concept 3 / The Signal</div>
+
+<header>
+  <div class="name">Jayce Simpson</div>
+  <nav>
+    <a href="#vision">Vision</a>
+    <a href="#path">Path</a>
+    <a href="#why">Why</a>
+    <a href="#connect">Connect</a>
+  </nav>
+</header>
+
+<!-- === HERO === -->
+<section class="hero">
+  <div class="hero-name">
+    <span>Jayce</span>
+    <span>Simpson</span>
+  </div>
+  <div class="hero-sub">
+    <span class="rotating-text">
+      <span class="word">CEO.</span>
+      <span class="word">Builder.</span>
+      <span class="word">Strategist.</span>
+      <span class="word" style="opacity: 0.4;">Still loading...</span>
+    </span>
+  </div>
+  <div class="signal-dot"></div>
+</section>
+
+<!-- === STATEMENT 1 — TRANSLUCENT (FUTURE-FACING) === -->
+<section class="signal-section resolving-1" id="vision">
+  <div class="statement">
+    The future of health is personalized, integrated, and powered by technology that actually serves people.
+  </div>
+  <div class="context">
+    This is what I'm building toward. It doesn't fully exist yet. But Veyda — a tech-enabled integrative health platform launching in Los Angeles — is the first manifestation.
+  </div>
+</section>
+
+<!-- === STATEMENT 2 — SEMI-RESOLVED === -->
+<section class="signal-section resolving-2">
+  <div class="statement">
+    I build digital systems that make complex things feel simple.
+  </div>
+  <div class="context">
+    Whether that's a city's public communications infrastructure or a platform integrating five pillars of personalized wellness — the problem is always the same. Take something unwieldy. Make it work for real people.
+  </div>
+</section>
+
+<!-- === STATEMENT 3 — CLEAR === -->
+<section class="signal-section resolved">
+  <div class="statement">
+    I've been doing this for a decade. In public service, startups, agencies, and now healthcare.
+  </div>
+  <div class="context">
+    <strong>CEO of Veyda.</strong> Digital Media Officer for the City of West Hollywood — nearly 10 years. Founder of Modern Weird. Former Director of Brand & Marketing at Monarch Athletic Club. Consultant for Noble 33. Co-founder of multiple startups since high school.
+  </div>
+</section>
+
+<!-- === TIMELINE === -->
+<section class="signal-timeline" id="path">
+  <div class="timeline-label">Signal history</div>
+  <div class="signal-wave">
+    <div class="wave-point">
+      <div class="wave-dot"></div>
+      <div>
+        <div class="wp-year">~1996–2014</div>
+        <h3>Foundation</h3>
+        <p>San Luis Obispo County, CA. Father co-founded Braxton Technologies (DoD software). Grandfather at the Pentagon on rocket propulsion. Technology was the family inheritance.</p>
+      </div>
+    </div>
+    <div class="wave-point">
+      <div class="wave-dot"></div>
+      <div>
+        <div class="wp-year">2014</div>
+        <h3>First company</h3>
+        <p>Co-founded Vection Group with his father during the iOS app boom. Economics Student of the Year. Already building.</p>
+      </div>
+    </div>
+    <div class="wave-point">
+      <div class="wave-dot"></div>
+      <div>
+        <div class="wp-year">2015</div>
+        <h3>Voyce App / The Gores Era</h3>
+        <p>Dropped out of college within a month. Co-founded Voyce — backed by the Gores family. Office in Beverly Hills. Learning from world-class dealmakers at 19.</p>
+      </div>
+    </div>
+    <div class="wave-point">
+      <div class="wave-dot"></div>
+      <div>
+        <div class="wp-year">2017–present</div>
+        <h3>City of West Hollywood</h3>
+        <p>Digital Media Officer. Award-winning civic innovation. 4 consecutive AFSCME Executive Board terms. Representing 200+ employees.</p>
+      </div>
+    </div>
+    <div class="wave-point">
+      <div class="wave-dot"></div>
+      <div>
+        <div class="wp-year">2021–2023</div>
+        <h3>Consulting & Agency</h3>
+        <p>Modern Weird. Monarch Athletic Club. Noble 33. Digital strategy, brand, technology architecture across industries.</p>
+      </div>
+    </div>
+    <div class="wave-point">
+      <div class="wave-dot" style="box-shadow: 0 0 20px var(--signal-glow);"></div>
+      <div>
+        <div class="wp-year">2024–present</div>
+        <h3>Veyda</h3>
+        <p>Co-Founded. VP → President → CEO. Tech-enabled integrative health. Five pillars. First flagship health club in LA.</p>
+      </div>
+    </div>
+    <div class="wave-point future">
+      <div class="wave-dot"></div>
+      <div>
+        <h3>Transmitting...</h3>
+        <p>The signal continues. Frequency unknown.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- === THE WHY — STORY === -->
+<section class="story-moment" id="why">
+  <blockquote>
+    I found my mother minutes before she would have died. Cerebral aneurysm. Severity 4 of 4. Three months hospitalized. She wasn't expected to survive. I was in my early twenties, handling insurance, care coordination, every decision — while holding my own life together. She's now 95% recovered. But that experience cracked something open.
+  </blockquote>
+  <div class="story-note">This is why Veyda exists. Not as a business thesis — as a conviction.</div>
+</section>
+
+<section class="signal-section resolving-3">
+  <div class="statement">
+    After her crisis, my own health collapsed. 45 lbs gained. Pre-diabetic. Sleep apnea. Asthma.
+  </div>
+  <div class="context">
+    I spent years trying to get healthy and found the wellness space hopelessly fragmented, contradictory, and full of misinformation. Two broken experiences — navigating a broken system for my mother, and failing to find coherent guidance for myself — became one clear conviction: there has to be a better way.
+  </div>
+</section>
+
+<!-- === CONNECT === -->
+<section class="connect-section" id="connect">
+  <div class="connect-title">Find the signal</div>
+  <div class="connect-links">
+    <a class="connect-link" href="https://www.linkedin.com/in/jaycesimpson/">
+      <span class="cl-platform">LinkedIn</span>
+      <span class="cl-handle">jaycesimpson</span>
+    </a>
+    <a class="connect-link" href="#">
+      <span class="cl-platform">Instagram</span>
+      <span class="cl-handle">@jaycesimpson1</span>
+    </a>
+    <a class="connect-link" href="#">
+      <span class="cl-platform">X / Twitter</span>
+      <span class="cl-handle">@jaycesimpson1</span>
+    </a>
+    <a class="connect-link" href="mailto:hello@jaycesimpson.com">
+      <span class="cl-platform">Email</span>
+      <span class="cl-handle">hello@jaycesimpson.com</span>
+    </a>
+  </div>
+</section>
+
+<!-- === CLOSING SIGNAL === -->
+<footer>
+  <div class="closing-signal">
+    The signal doesn't end here. It just hasn't resolved yet. Something is always forming, always becoming, always transmitting forward.
+  </div>
+  <div class="footer-bar">
+    <span>Jayce Simpson, 2026</span>
+    <div class="footer-signal">
+      <div class="mini-dot"></div>
+      <span>Broadcasting</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll progress
+  window.addEventListener('scroll', () => {
+    const scrollTop = document.documentElement.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = (scrollTop / scrollHeight) * 100;
+    document.getElementById('scrollProgress').style.width = progress + '%';
+  });
+
+  // Intersection Observer for all animated elements
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.statement, .context, .wave-point, blockquote, .closing-signal').forEach(el => {
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>

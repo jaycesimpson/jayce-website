@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concept 1: The Manuscript — Jayce Simpson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0A0A;
+    --text: #F5F0E8;
+    --text-muted: rgba(245, 240, 232, 0.45);
+    --accent: #D4A843;
+    --redline: #8B4049;
+    --margin-line: rgba(245, 240, 232, 0.06);
+    --serif: 'Newsreader', Georgia, serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  /* --- LAYOUT --- */
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .manuscript-grid {
+    display: grid;
+    grid-template-columns: 1fr 200px;
+    gap: 60px;
+    position: relative;
+  }
+
+  .manuscript-grid::before {
+    content: '';
+    position: absolute;
+    right: 220px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--margin-line);
+  }
+
+  @media (max-width: 768px) {
+    .manuscript-grid {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .manuscript-grid::before { display: none; }
+    .margin-col { display: none; }
+    .margin-note-inline { display: block !important; }
+  }
+
+  /* --- HEADER --- */
+  header {
+    padding: 60px 0 0;
+    margin-bottom: 80px;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 80px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .header-top a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .header-top a:hover { color: var(--accent); }
+
+  .header-nav { display: flex; gap: 32px; }
+
+  .opening-line {
+    font-family: var(--serif);
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 300;
+    line-height: 1.2;
+    max-width: 700px;
+    letter-spacing: -0.01em;
+  }
+
+  .opening-line .cursor {
+    display: inline-block;
+    width: 3px;
+    height: 0.9em;
+    background: var(--accent);
+    margin-left: 4px;
+    animation: blink 1s step-end infinite;
+    vertical-align: baseline;
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  .opening-sub {
+    margin-top: 24px;
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+
+  /* --- MAIN CONTENT --- */
+  .main-col h2 {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 400;
+    margin: 80px 0 32px;
+    letter-spacing: -0.01em;
+  }
+
+  .main-col h2:first-child { margin-top: 0; }
+
+  .main-col p {
+    margin-bottom: 20px;
+    font-weight: 300;
+    color: rgba(245, 240, 232, 0.85);
+  }
+
+  .main-col p strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* Annotation triggers */
+  .annotated {
+    border-bottom: 1px dashed var(--accent);
+    cursor: help;
+    position: relative;
+    transition: color 0.2s;
+  }
+
+  .annotated:hover {
+    color: var(--accent);
+  }
+
+  .margin-note-inline {
+    display: none;
+    font-size: 12px;
+    color: var(--accent);
+    font-style: italic;
+    margin: 8px 0 16px;
+    padding-left: 16px;
+    border-left: 2px solid var(--accent);
+    opacity: 0.7;
+  }
+
+  /* --- MARGIN COLUMN --- */
+  .margin-col {
+    padding-top: 4px;
+  }
+
+  .margin-note {
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    padding: 12px 0;
+    border-top: 1px solid var(--margin-line);
+    opacity: 0;
+    transform: translateX(10px);
+    transition: all 0.6s ease;
+  }
+
+  .margin-note.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .margin-note .note-year {
+    display: block;
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .margin-note .note-label {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 9px;
+    color: rgba(245, 240, 232, 0.3);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  /* --- DRAFT STATES --- */
+  .section-polished {
+    /* fully rendered — default */
+  }
+
+  .section-drafting p {
+    color: rgba(245, 240, 232, 0.55);
+  }
+
+  .section-drafting h2 {
+    color: rgba(245, 240, 232, 0.65);
+  }
+
+  .section-raw {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: rgba(245, 240, 232, 0.25);
+    line-height: 2;
+    letter-spacing: 0.02em;
+  }
+
+  .section-raw .redline {
+    text-decoration: line-through;
+    color: var(--redline);
+    opacity: 0.6;
+  }
+
+  .section-raw .insertion {
+    color: var(--accent);
+    opacity: 0.5;
+  }
+
+  .section-raw .raw-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 16px;
+    background: var(--accent);
+    opacity: 0.4;
+    animation: blink 1s step-end infinite;
+    vertical-align: middle;
+  }
+
+  /* --- VENTURES GRID --- */
+  .ventures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin: 32px 0;
+  }
+
+  @media (max-width: 768px) {
+    .ventures { grid-template-columns: 1fr; }
+  }
+
+  .venture-card {
+    border: 1px solid var(--margin-line);
+    padding: 24px;
+    transition: border-color 0.3s;
+  }
+
+  .venture-card:hover {
+    border-color: var(--accent);
+  }
+
+  .venture-card .v-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .venture-card .v-name {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+
+  .venture-card .v-desc {
+    font-size: 13px;
+    color: rgba(245, 240, 232, 0.6);
+    font-weight: 300;
+  }
+
+  .venture-card.in-progress {
+    border-style: dashed;
+    opacity: 0.6;
+  }
+
+  .venture-card.in-progress .v-name::after {
+    content: ' ...';
+    color: var(--accent);
+  }
+
+  /* --- STORY SECTION --- */
+  .story-block {
+    margin: 40px 0;
+    padding: 32px;
+    border-left: 3px solid var(--accent);
+    background: rgba(212, 168, 67, 0.03);
+  }
+
+  .story-block p {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.8;
+    color: rgba(245, 240, 232, 0.75);
+  }
+
+  /* --- CONNECT --- */
+  .connect-section {
+    margin: 100px 0 60px;
+    padding-top: 60px;
+    border-top: 1px solid var(--margin-line);
+  }
+
+  .connect-links {
+    display: flex;
+    gap: 32px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+
+  .connect-links a {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 8px 0;
+    border-bottom: 1px solid transparent;
+    transition: all 0.3s;
+  }
+
+  .connect-links a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* --- FOOTER --- */
+  footer {
+    padding: 60px 0;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: var(--mono);
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-top: 1px solid var(--margin-line);
+    padding-top: 24px;
+  }
+
+  .still-writing {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  /* --- SCROLL ANIMATIONS --- */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* --- CONCEPT LABEL --- */
+  .concept-label {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    opacity: 0.4;
+    z-index: 100;
+    writing-mode: vertical-rl;
+  }
+</style>
+</head>
+<body>
+
+<div class="concept-label">Concept 1 / The Manuscript</div>
+
+<div class="page">
+  <header>
+    <div class="header-top">
+      <span>Jayce Simpson</span>
+      <nav class="header-nav">
+        <a href="#story">Story</a>
+        <a href="#work">Work</a>
+        <a href="#veyda">Veyda</a>
+        <a href="#connect">Connect</a>
+      </nav>
+    </div>
+    <div class="opening-line fade-in">
+      Building the thing that doesn't exist yet<span class="cursor"></span>
+    </div>
+    <p class="opening-sub fade-in">CEO of Veyda. Digital strategist. Figuring it out in public since '96.</p>
+  </header>
+
+  <main>
+    <!-- === SECTION 1: POLISHED — Current Work === -->
+    <section class="manuscript-grid section-polished fade-in" id="work">
+      <div class="main-col">
+        <h2>What I'm building</h2>
+        <p>
+          I've spent the last decade at the intersection of <strong>technology, media, and systems that shape how people live</strong>. Currently, I'm the CEO of <span class="annotated" data-note="1">Veyda</span> — a tech-enabled integrative health platform born from personal crisis and built on the conviction that wellness shouldn't require a PhD to navigate.
+        </p>
+        <p>
+          Before that, and still — I've been the <span class="annotated" data-note="2">Digital Media Officer for the City of West Hollywood</span> for nearly a decade. I run a digital agency called <strong>Modern Weird</strong>. I've consulted for hospitality groups, athletic clubs, and startups. I've co-founded companies and watched some of them die.
+        </p>
+        <p>
+          The thread that connects all of it: <strong>I build digital systems that make complex things feel simple.</strong> Whether that's a city's public communications infrastructure or a platform that integrates five pillars of personalized health — the problem is always the same. How do you take something unwieldy and make it work for real people?
+        </p>
+
+        <div class="ventures">
+          <div class="venture-card">
+            <div class="v-label">Current / Primary</div>
+            <div class="v-name">Veyda</div>
+            <div class="v-desc">Tech-enabled integrative health. Five pillars. Personalized. Medically-backed. Launching in LA.</div>
+          </div>
+          <div class="venture-card">
+            <div class="v-label">Ongoing / 10 Years</div>
+            <div class="v-name">City of West Hollywood</div>
+            <div class="v-desc">Digital Media Officer. Award-winning civic innovation for one of the most progressive cities in the world.</div>
+          </div>
+          <div class="venture-card">
+            <div class="v-label">Agency</div>
+            <div class="v-name">Modern Weird</div>
+            <div class="v-desc">The IYKYK digital agency. Strategy, branding, technology architecture.</div>
+          </div>
+          <div class="venture-card in-progress">
+            <div class="v-label">What's next</div>
+            <div class="v-name">TBD</div>
+            <div class="v-desc">Something is always forming. Check back.</div>
+          </div>
+        </div>
+      </div>
+      <div class="margin-col">
+        <div class="margin-note" data-margin="1">
+          <span class="note-year">2024–</span>
+          <span class="note-label">Veyda</span>
+          Progressed from VP to President to CEO. First flagship health club planned for Los Angeles.
+        </div>
+        <div class="margin-note" data-margin="2">
+          <span class="note-year">2017–</span>
+          <span class="note-label">WeHo</span>
+          Elected to 4 consecutive AFSCME Executive Board terms. Represents 200+ city employees.
+        </div>
+        <div class="margin-note" data-margin="3" style="margin-top: 120px;">
+          <span class="note-year">2014–20</span>
+          <span class="note-label">Vection Group</span>
+          Co-Creator & CPO. The startup co-founded with his father during the iOS boom.
+        </div>
+      </div>
+    </section>
+
+    <!-- === SECTION 2: THE STORY === -->
+    <section class="manuscript-grid section-polished fade-in" id="story" style="margin-top: 100px;">
+      <div class="main-col">
+        <h2>How I got here</h2>
+        <p>
+          I grew up in San Luis Obispo County — rural California, raising animals for county fair, nowhere near the tech world I'd eventually inhabit. But technology was in the house. My <span class="annotated" data-note="4">father co-founded Braxton Technologies</span> in the '90s, building software for the Department of Defense. My grandfather — an Air Force Chief Master Sergeant — worked at the Pentagon on rocket propulsion. They handed me curiosity about systems before I knew what to do with it.
+        </p>
+        <p>
+          By high school I was Economics Student of the Year, in every leadership club, and co-founding a startup with my dad during the iOS app boom. At 18, I <span class="annotated" data-note="5">moved to LA for college, dropped out within a month</span>, and went all-in on a startup called Voyce — backed by the Gores family. We had an office in their Beverly Hills building. I was 19, surrounded by world-class dealmakers, learning at a pace no university could match.
+        </p>
+
+        <div class="story-block">
+          <p>
+            In my early twenties, I found my mother minutes before she would have died from a cerebral aneurysm. Severity 4 of 4. Three months hospitalized. She wasn't expected to survive. I handled the insurance, the care coordination, all of it — while holding down my job and holding myself together. She's now 95% recovered. But that experience cracked something open: I saw exactly how broken, how backwards, how cruel the healthcare system can be when you need it most.
+          </p>
+        </div>
+
+        <p>
+          After that, my own health collapsed. The stress compounded by COVID isolation — I gained 45 pounds, became pre-diabetic, was diagnosed with sleep apnea and asthma. I spent years trying to get healthy and found the wellness space hopelessly fragmented, full of contradiction and misinformation.
+        </p>
+        <p>
+          <strong>Two broken experiences. One clear conviction:</strong> there has to be a better way. That's Veyda.
+        </p>
+      </div>
+      <div class="margin-col">
+        <div class="margin-note" data-margin="4">
+          <span class="note-year">~1994</span>
+          <span class="note-label">Family</span>
+          Braxton Technologies — co-founded with uncle Braxton Simpson. Software solutions for US DoD & government agencies.
+        </div>
+        <div class="margin-note" data-margin="5">
+          <span class="note-year">2015</span>
+          <span class="note-label">Voyce</span>
+          Backed by the Gores family (Platinum Equity, The Gores Group, Paradigm). Ended after a legal dispute.
+        </div>
+      </div>
+    </section>
+
+    <!-- === SECTION 3: VEYDA — SEMI-DRAFT === -->
+    <section class="manuscript-grid section-drafting fade-in" id="veyda" style="margin-top: 100px;">
+      <div class="main-col">
+        <h2>Veyda</h2>
+        <p>
+          A tech-enabled integrative health platform built on five pillars of personalized, medically-backed wellness. The first flagship health club is planned for Los Angeles.
+        </p>
+        <p>
+          This isn't another fitness app or wellness brand. Veyda is the infrastructure for a new relationship between people and their health — one that's coherent, personalized, and doesn't require you to become your own doctor to make good decisions.
+        </p>
+        <p>
+          More to share soon. We're building.
+        </p>
+      </div>
+      <div class="margin-col">
+        <div class="margin-note" data-margin="6">
+          <span class="note-year">2024–</span>
+          <span class="note-label">Status</span>
+          Pre-launch. More details coming with Veyda's public debut.
+        </div>
+      </div>
+    </section>
+
+    <!-- === SECTION 4: RAW / UNFINISHED === -->
+    <section class="manuscript-grid section-raw fade-in" style="margin-top: 80px;">
+      <div class="main-col">
+        <p>
+          <span class="redline">Section: What comes after this</span><br>
+          <span class="insertion">// still drafting — the future doesn't have clean copy yet</span><br><br>
+          the thing about building in public is that some of this<br>
+          hasn't happened yet. the next chapter is <span class="redline">being written</span> forming.<br>
+          <br>
+          what i know: it involves health, technology, los angeles,<br>
+          and the belief that <span class="insertion">the systems we build should serve</span><br>
+          the people who use them, not the other way around.<br>
+          <br>
+          <span class="raw-cursor"></span>
+        </p>
+      </div>
+      <div class="margin-col">
+        <div class="margin-note" data-margin="7">
+          <span class="note-label">Draft</span>
+          This section is intentionally unfinished.
+        </div>
+      </div>
+    </section>
+
+    <!-- === CONNECT === -->
+    <section class="connect-section fade-in" id="connect">
+      <h2 style="font-family: var(--serif); font-size: 28px; font-weight: 400;">Let's talk</h2>
+      <p style="color: var(--text-muted); margin-top: 12px; font-size: 13px;">I'm not hard to find. Pick your format.</p>
+      <div class="connect-links">
+        <a href="https://www.linkedin.com/in/jaycesimpson/">LinkedIn</a>
+        <a href="#">Instagram @jaycesimpson1</a>
+        <a href="#">X @jaycesimpson1</a>
+        <a href="mailto:hello@jaycesimpson.com">Email</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="still-writing">Last edited: today. Still writing.</span>
+      <span>Jayce Simpson, 2026</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // Intersection Observer for fade-in animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-in, .margin-note').forEach(el => observer.observe(el));
+
+  // Margin note hover interaction
+  document.querySelectorAll('.annotated').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      const noteId = el.dataset.note;
+      const note = document.querySelector(`.margin-note[data-margin="${noteId}"]`);
+      if (note) {
+        note.style.color = 'var(--accent)';
+        note.style.opacity = '1';
+      }
+    });
+    el.addEventListener('mouseleave', () => {
+      const noteId = el.dataset.note;
+      const note = document.querySelector(`.margin-note[data-margin="${noteId}"]`);
+      if (note) {
+        note.style.color = '';
+        note.style.opacity = '';
+      }
+    });
+  });
+</script>
+</body>
+</html>

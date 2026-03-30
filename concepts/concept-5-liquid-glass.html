@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jayce Simpson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400&family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,300;1,14..32,400&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e10;
+    --glass-bg: rgba(28, 28, 35, 0.45);
+    --glass-bg-strong: rgba(28, 28, 35, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.09);
+    --glass-highlight: rgba(255, 255, 255, 0.06);
+    --glass-shadow: 0 8px 60px rgba(0, 0, 0, 0.45), 0 2px 12px rgba(0, 0, 0, 0.3);
+    --glass-inner-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+    --text: #F0ECE5;
+    --text-soft: rgba(240, 236, 229, 0.72);
+    --text-muted: rgba(240, 236, 229, 0.38);
+    --text-ghost: rgba(240, 236, 229, 0.12);
+    --accent: #D4A843;
+    --accent-dim: rgba(212, 168, 67, 0.12);
+    --teal: #34D9A8;
+    --teal-dim: rgba(52, 217, 168, 0.1);
+    --blue: #5A9EF5;
+    --red: #ff5f57;
+    --yellow: #febc2e;
+    --green: #28c840;
+    --serif: 'Newsreader', Georgia, serif;
+    --sans: 'Inter', -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+    --hand: 'Caveat', cursive;
+    --radius: 14px;
+    --radius-lg: 18px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  /* === SVG FILTER FOR LIQUID GLASS REFRACTION === */
+  .svg-filters { position: absolute; width: 0; height: 0; }
+
+  /* === DESKTOP === */
+  .desktop {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  /* Wallpaper: dark gradient with subtle color orbs */
+  .wallpaper {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 600px 500px at 20% 30%, rgba(212, 168, 67, 0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 500px 600px at 75% 65%, rgba(52, 217, 168, 0.05) 0%, transparent 70%),
+      radial-gradient(ellipse 400px 400px at 50% 10%, rgba(90, 158, 245, 0.04) 0%, transparent 60%),
+      radial-gradient(ellipse 800px 300px at 60% 90%, rgba(180, 100, 255, 0.03) 0%, transparent 60%),
+      linear-gradient(160deg, #0e0e10 0%, #14141a 40%, #111118 70%, #0e0e10 100%);
+    z-index: 0;
+  }
+
+  /* Subtle grain */
+  .wallpaper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    background-size: 256px 256px;
+    pointer-events: none;
+  }
+
+  /* === MENU BAR (fully transparent like macOS Tahoe) === */
+  .menubar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    z-index: 2000;
+    font-size: 13px;
+    font-weight: 500;
+    background: rgba(14, 14, 16, 0.4);
+    backdrop-filter: blur(40px) saturate(140%);
+    -webkit-backdrop-filter: blur(40px) saturate(140%);
+  }
+
+  .menubar-left { display: flex; align-items: center; gap: 18px; }
+
+  .menubar-apple {
+    font-size: 15px;
+    opacity: 0.8;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .menubar-apple:hover { opacity: 1; }
+
+  .menubar-item {
+    color: var(--text-soft);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .menubar-item:hover { color: var(--text); }
+  .menubar-item.bold { font-weight: 600; color: var(--text); }
+
+  .menubar-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 12px;
+    color: var(--text-soft);
+  }
+
+  .mb-status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+  }
+
+  .mb-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--teal);
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  /* === LIQUID GLASS WINDOW BASE === */
+  .window {
+    position: absolute;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transform: scale(0.92) translateY(14px);
+    animation: windowIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+    /* Liquid Glass layering */
+    background: var(--glass-bg);
+    backdrop-filter: blur(60px) saturate(160%) brightness(1.05);
+    -webkit-backdrop-filter: blur(60px) saturate(160%) brightness(1.05);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      var(--glass-shadow),
+      var(--glass-inner-shadow);
+  }
+
+  /* Specular highlight overlay — the "illumination" layer */
+  .window::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+      165deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0.02) 30%,
+      transparent 50%,
+      rgba(0, 0, 0, 0.03) 100%
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Subtle edge refraction glow */
+  .window::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      170deg,
+      rgba(255, 255, 255, 0.1) 0%,
+      transparent 25%,
+      transparent 75%,
+      rgba(255, 255, 255, 0.03) 100%
+    );
+    pointer-events: none;
+    z-index: 0;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    -webkit-mask-composite: xor;
+    padding: 1px;
+  }
+
+  @keyframes windowIn {
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .window:nth-child(2) { animation-delay: 0.08s; }
+  .window:nth-child(3) { animation-delay: 0.16s; }
+  .window:nth-child(4) { animation-delay: 0.26s; }
+  .window:nth-child(5) { animation-delay: 0.36s; }
+  .window:nth-child(6) { animation-delay: 0.46s; }
+  .window:nth-child(7) { animation-delay: 0.56s; }
+
+  /* Title bar */
+  .titlebar {
+    height: 38px;
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    position: relative;
+    z-index: 2;
+    cursor: default;
+    background: rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  .traffic-lights { display: flex; gap: 7px; align-items: center; }
+
+  .tl {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    transition: all 0.15s;
+  }
+
+  .tl-r { background: var(--red); }
+  .tl-y { background: var(--yellow); }
+  .tl-g { background: var(--green); }
+
+  .window:not(:hover) .tl {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .titlebar-text {
+    flex: 1;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-right: 45px;
+  }
+
+  /* Window content area */
+  .window-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.06) transparent;
+  }
+
+  .window-body::-webkit-scrollbar { width: 5px; }
+  .window-body::-webkit-scrollbar-track { background: transparent; }
+  .window-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.06); border-radius: 3px; }
+
+  /* === WINDOW POSITIONS === */
+  .w-about { top: 44px; left: 32px; width: 500px; height: 500px; }
+  .w-veyda { top: 56px; left: 552px; width: 400px; height: 310px; }
+  .w-timeline { top: 384px; left: 552px; width: 400px; height: 290px; }
+  .w-story { top: 120px; left: 972px; width: 320px; height: 360px; }
+  .w-ai { bottom: 76px; left: 32px; width: 500px; height: 200px; }
+  .w-skeleton { top: 44px; right: 32px; width: 280px; height: 200px; }
+  .w-skeleton2 { bottom: 76px; right: 32px; width: 280px; height: 260px; }
+
+  /* === ABOUT WINDOW === */
+  .about-hello {
+    font-family: var(--hand);
+    font-size: 20px;
+    color: var(--accent);
+    opacity: 0.75;
+    margin-bottom: 6px;
+  }
+
+  .about-name {
+    font-family: var(--serif);
+    font-size: 34px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 18px;
+  }
+
+  .about-text {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--text-soft);
+    font-weight: 400;
+  }
+
+  .about-text strong { color: var(--text); font-weight: 600; }
+
+  .about-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 20px;
+  }
+
+  .pill {
+    font-size: 11px;
+    font-family: var(--sans);
+    font-weight: 500;
+    padding: 5px 14px;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: var(--text-muted);
+    transition: all 0.25s;
+  }
+
+  .pill:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-soft);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .pill.active {
+    background: var(--accent-dim);
+    border-color: rgba(212, 168, 67, 0.25);
+    color: var(--accent);
+  }
+
+  .social-row {
+    display: flex;
+    gap: 14px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  .social-link {
+    font-size: 11.5px;
+    font-family: var(--mono);
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 400;
+    transition: color 0.2s;
+    letter-spacing: -0.01em;
+  }
+
+  .social-link:hover { color: var(--accent); }
+
+  /* === VEYDA WINDOW === */
+  .veyda-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-family: var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--teal);
+    padding: 4px 12px;
+    border-radius: 100px;
+    background: var(--teal-dim);
+    border: 1px solid rgba(52, 217, 168, 0.12);
+    margin-bottom: 14px;
+  }
+
+  .vs-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--teal);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .veyda-title {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+  }
+
+  .veyda-desc {
+    font-size: 13px;
+    color: var(--text-soft);
+    line-height: 1.7;
+    font-weight: 400;
+  }
+
+  .pillars {
+    display: flex;
+    gap: 6px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+
+  .pillar-chip {
+    font-size: 10px;
+    font-family: var(--mono);
+    color: var(--text-ghost);
+    padding: 5px 10px;
+    border: 1px dashed rgba(255, 255, 255, 0.06);
+    border-radius: 6px;
+    font-weight: 300;
+  }
+
+  /* === TIMELINE WINDOW === */
+  .tl-item {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    transition: background 0.2s;
+    margin: 0 -20px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .tl-item:last-child { border-bottom: none; }
+  .tl-item:hover { background: rgba(255, 255, 255, 0.02); }
+
+  .tl-year {
+    font-size: 11px;
+    font-family: var(--mono);
+    color: var(--accent);
+    opacity: 0.55;
+    font-weight: 300;
+    padding-top: 1px;
+  }
+
+  .tl-name {
+    font-size: 13.5px;
+    font-weight: 500;
+    margin-bottom: 2px;
+    letter-spacing: -0.01em;
+  }
+
+  .tl-desc {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .tl-item.current .tl-name { color: var(--teal); }
+
+  /* === STORY WINDOW === */
+  .w-story .window-body {
+    background: linear-gradient(180deg, rgba(212, 168, 67, 0.02) 0%, transparent 40%);
+  }
+
+  .story-hand {
+    font-family: var(--hand);
+    font-size: 18px;
+    color: var(--text-soft);
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+
+  .story-hand .hl {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(212, 168, 67, 0.3);
+  }
+
+  .story-body {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.75;
+    font-weight: 400;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+  }
+
+  .story-sig {
+    font-family: var(--hand);
+    font-size: 14px;
+    color: var(--accent);
+    opacity: 0.4;
+    margin-top: 14px;
+    transform: rotate(-1.5deg);
+    display: inline-block;
+  }
+
+  /* === AI PROMPT WINDOW === */
+  .w-ai {
+    background: rgba(22, 22, 30, 0.5);
+  }
+
+  .ai-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .ai-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent), #e8c76a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--bg);
+    font-family: var(--serif);
+  }
+
+  .ai-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-soft);
+  }
+
+  .ai-sublabel {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  .ai-conversation {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .ai-msg {
+    font-size: 13px;
+    line-height: 1.6;
+    max-width: 90%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-weight: 400;
+  }
+
+  .ai-msg.user {
+    align-self: flex-end;
+    background: rgba(90, 158, 245, 0.12);
+    border: 1px solid rgba(90, 158, 245, 0.1);
+    color: var(--text-soft);
+    border-bottom-right-radius: 4px;
+  }
+
+  .ai-msg.assistant {
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    color: var(--text-soft);
+    border-bottom-left-radius: 4px;
+  }
+
+  .ai-msg.assistant strong { color: var(--text); font-weight: 500; }
+
+  /* Prompt input */
+  .ai-input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 8px 14px;
+    transition: border-color 0.2s;
+  }
+
+  .ai-input-row:focus-within {
+    border-color: rgba(90, 158, 245, 0.3);
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .ai-input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  .ai-input::placeholder { color: var(--text-ghost); }
+
+  .ai-send {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(90, 158, 245, 0.15);
+    border: none;
+    color: var(--blue);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.2s;
+  }
+
+  .ai-send:hover {
+    background: rgba(90, 158, 245, 0.25);
+  }
+
+  /* === SKELETON / WIREFRAME WINDOWS === */
+  .window.skeleton {
+    border-style: dashed;
+    border-color: rgba(255, 255, 255, 0.06);
+    background: rgba(20, 20, 26, 0.3);
+    backdrop-filter: blur(30px) saturate(110%);
+    -webkit-backdrop-filter: blur(30px) saturate(110%);
+  }
+
+  .window.skeleton::before {
+    background: linear-gradient(
+      165deg,
+      rgba(255, 255, 255, 0.03) 0%,
+      transparent 40%
+    );
+  }
+
+  .window.skeleton .titlebar {
+    border-bottom-style: dashed;
+    border-bottom-color: rgba(255, 255, 255, 0.04);
+  }
+
+  .window.skeleton .titlebar-text {
+    opacity: 0.3;
+    font-style: italic;
+  }
+
+  .skel-line {
+    height: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 5px;
+    margin-bottom: 10px;
+    animation: shimmer 2.5s ease-in-out infinite;
+  }
+
+  .skel-line:nth-child(odd) { animation-delay: 0.3s; }
+
+  .skel-line.w-full { width: 100%; }
+  .skel-line.w-3-4 { width: 75%; }
+  .skel-line.w-1-2 { width: 50%; }
+  .skel-line.w-1-3 { width: 33%; }
+  .skel-line.w-2-3 { width: 66%; }
+
+  .skel-block {
+    height: 60px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px dashed rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    animation: shimmer 2.5s ease-in-out infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .skel-block .skel-label {
+    font-size: 10px;
+    font-family: var(--mono);
+    color: var(--text-ghost);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .skel-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px dashed rgba(255, 255, 255, 0.04);
+    animation: shimmer 2.5s ease-in-out infinite;
+  }
+
+  .skel-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  @keyframes shimmer {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  .skel-note {
+    font-family: var(--hand);
+    font-size: 14px;
+    color: var(--accent);
+    opacity: 0.3;
+    margin-top: 12px;
+    text-align: center;
+  }
+
+  /* === DOCK (Liquid Glass Tahoe style) === */
+  .dock {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    padding: 5px 8px;
+    z-index: 2000;
+    border-radius: 20px;
+    background: rgba(40, 40, 50, 0.35);
+    backdrop-filter: blur(50px) saturate(150%);
+    -webkit-backdrop-filter: blur(50px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+      0 8px 40px rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .dock-item {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    color: var(--text-soft);
+    text-decoration: none;
+
+    /* Liquid Glass per icon */
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+  }
+
+  .dock-item:hover {
+    transform: translateY(-10px) scale(1.2);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .dock-item.open::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: rgba(240, 236, 229, 0.4);
+  }
+
+  .dock-item::before {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) scale(0.9);
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text);
+    padding: 4px 10px;
+    border-radius: 7px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.15s;
+    background: rgba(30, 30, 38, 0.75);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .dock-item:hover::before {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+
+  .dock-sep {
+    width: 1px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.06);
+    margin: 0 3px;
+    align-self: center;
+  }
+
+  .di-accent { color: var(--accent); }
+  .di-teal { color: var(--teal); }
+  .di-blue { color: var(--blue); }
+  .di-pink { color: #ff9faf; }
+  .di-muted { color: var(--text-muted); }
+
+  /* === DESKTOP STICKY === */
+  .sticky {
+    position: absolute;
+    top: 42px;
+    right: 340px;
+    width: 170px;
+    padding: 14px;
+    z-index: 5;
+    transform: rotate(2deg);
+    opacity: 0;
+    animation: fadeIn 0.8s 1.2s ease forwards;
+    background: rgba(212, 168, 67, 0.04);
+    border: 1px dashed rgba(212, 168, 67, 0.12);
+    border-radius: 4px;
+  }
+
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  .sticky p {
+    font-family: var(--hand);
+    font-size: 15px;
+    color: var(--accent);
+    line-height: 1.5;
+    opacity: 0.55;
+  }
+
+  /* === MOBILE === */
+  @media (max-width: 1100px) {
+    body { overflow-y: auto; overflow-x: hidden; }
+    .desktop { height: auto; min-height: 100vh; padding-bottom: 72px; }
+
+    .window {
+      position: relative !important;
+      top: auto !important; left: auto !important;
+      right: auto !important; bottom: auto !important;
+      width: calc(100% - 24px) !important;
+      height: auto !important;
+      margin: 6px 12px;
+      max-height: none;
+    }
+
+    .window:first-of-type { margin-top: 36px; }
+    .window-body { max-height: none; }
+
+    .dock {
+      position: fixed;
+      bottom: 6px;
+    }
+
+    .sticky {
+      position: relative;
+      top: auto !important; right: auto !important;
+      margin: 6px 12px;
+      width: calc(100% - 24px);
+      transform: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .dock-item { width: 38px; height: 38px; font-size: 17px; }
+    .dock { gap: 3px; padding: 4px 6px; border-radius: 16px; }
+    .dock-sep { height: 26px; }
+  }
+
+  /* === CURSOR (typing) for AI === */
+  .typing-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 14px;
+    background: var(--blue);
+    animation: blink 1s step-end infinite;
+    vertical-align: middle;
+    margin-left: 2px;
+  }
+
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Draft cursor */
+  .draft-cursor {
+    display: inline-block;
+    width: 7px;
+    height: 15px;
+    background: var(--accent);
+    opacity: 0.4;
+    animation: blink 1s step-end infinite;
+    vertical-align: middle;
+    margin-left: 2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="desktop">
+  <div class="wallpaper"></div>
+
+  <!-- MENU BAR -->
+  <div class="menubar">
+    <div class="menubar-left">
+      <span class="menubar-apple"></span>
+      <span class="menubar-item bold">Jayce Simpson</span>
+      <span class="menubar-item">About</span>
+      <span class="menubar-item">Work</span>
+      <span class="menubar-item">Connect</span>
+    </div>
+    <div class="menubar-right">
+      <div class="mb-status"><div class="mb-dot"></div> Building</div>
+      <span id="clock"></span>
+    </div>
+  </div>
+
+  <!-- STICKY NOTE -->
+  <div class="sticky">
+    <p>Some windows are still loading. That's the point. — J</p>
+  </div>
+
+  <!-- WINDOW: ABOUT -->
+  <div class="window w-about" id="win-about">
+    <div class="titlebar">
+      <div class="traffic-lights"><div class="tl tl-r"></div><div class="tl tl-y"></div><div class="tl tl-g"></div></div>
+      <div class="titlebar-text">About</div>
+    </div>
+    <div class="window-body">
+      <div class="about-hello">hey, i'm</div>
+      <h1 class="about-name">Jayce Simpson</h1>
+      <p class="about-text">
+        I build <strong>digital systems that make complex things feel simple</strong>. Currently the CEO of <strong>Veyda</strong> — a tech-enabled integrative health platform launching in Los Angeles. For nearly a decade, I've been the Digital Media Officer for the <strong>City of West Hollywood</strong>. I also run <strong>Modern Weird</strong>, a digital agency for the ones who know.
+      </p>
+      <p class="about-text" style="margin-top: 12px;">
+        Before all that: co-founded startups, got funded by the Gores family at 19, dropped out of college in a month, consulted for hospitality groups and athletic clubs, and grew up in a family where tech wasn't a career — it was the dinner conversation.
+      </p>
+      <div class="about-pills">
+        <span class="pill active">CEO, Veyda</span>
+        <span class="pill">Digital Media, WeHo</span>
+        <span class="pill">Modern Weird</span>
+        <span class="pill">Entrepreneur</span>
+        <span class="pill">Los Angeles</span>
+      </div>
+      <div class="social-row">
+        <a class="social-link" href="https://www.linkedin.com/in/jaycesimpson/">LinkedIn →</a>
+        <a class="social-link" href="#">@jaycesimpson1</a>
+        <a class="social-link" href="#">X / Twitter</a>
+        <a class="social-link" href="mailto:hello@jaycesimpson.com">Email</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- WINDOW: VEYDA -->
+  <div class="window w-veyda" id="win-veyda">
+    <div class="titlebar">
+      <div class="traffic-lights"><div class="tl tl-r"></div><div class="tl tl-y"></div><div class="tl tl-g"></div></div>
+      <div class="titlebar-text">Veyda</div>
+    </div>
+    <div class="window-body">
+      <div class="veyda-status"><div class="vs-dot"></div> Pre-Launch</div>
+      <h2 class="veyda-title">The future of integrative health</h2>
+      <p class="veyda-desc">
+        A tech-enabled platform built on five pillars of personalized, medically-backed wellness. Born from personal crisis. Built on the conviction that health shouldn't require a PhD to navigate.
+      </p>
+      <p class="veyda-desc" style="margin-top: 8px;">First flagship health club — Los Angeles.</p>
+      <div class="pillars">
+        <span class="pillar-chip">pillar 01</span>
+        <span class="pillar-chip">pillar 02</span>
+        <span class="pillar-chip">pillar 03</span>
+        <span class="pillar-chip">pillar 04</span>
+        <span class="pillar-chip">pillar 05</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- WINDOW: TIMELINE -->
+  <div class="window w-timeline" id="win-timeline">
+    <div class="titlebar">
+      <div class="traffic-lights"><div class="tl tl-r"></div><div class="tl tl-y"></div><div class="tl tl-g"></div></div>
+      <div class="titlebar-text">Career.log</div>
+    </div>
+    <div class="window-body" style="padding: 0;">
+      <div class="tl-item current">
+        <div class="tl-year">2024–</div>
+        <div><div class="tl-name">Veyda — CEO</div><div class="tl-desc">Tech-enabled integrative health. VP → President → CEO.</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2017–</div>
+        <div><div class="tl-name">City of West Hollywood</div><div class="tl-desc">Digital Media Officer. 4× AFSCME board. 200+ employees.</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2021–23</div>
+        <div><div class="tl-name">Monarch / Noble 33 / Agency</div><div class="tl-desc">Brand, marketing, digital strategy, tech architecture.</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2015–17</div>
+        <div><div class="tl-name">Voyce App — Gores Family</div><div class="tl-desc">Co-founded. Beverly Hills. Funded at 19.</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2014–20</div>
+        <div><div class="tl-name">Vection Group — CPO</div><div class="tl-desc">iOS-era startup. Co-founded with dad.</div></div>
+      </div>
+      <div class="tl-item" style="opacity: 0.3;">
+        <div class="tl-year">~1996</div>
+        <div><div class="tl-name">Boot sequence</div><div class="tl-desc">SLO County. Animals. Computers. Curiosity.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WINDOW: STORY -->
+  <div class="window w-story" id="win-story">
+    <div class="titlebar">
+      <div class="traffic-lights"><div class="tl tl-r"></div><div class="tl tl-y"></div><div class="tl tl-g"></div></div>
+      <div class="titlebar-text">The Why — Draft</div>
+    </div>
+    <div class="window-body">
+      <div class="story-hand">
+        I found my mom minutes before she would have died. <span class="hl">Cerebral aneurysm</span>. Severity 4 of 4.
+      </div>
+      <div class="story-hand">
+        She wasn't expected to survive. I handled <span class="hl">everything</span> — insurance, care, decisions. She's 95% recovered now.
+      </div>
+      <div class="story-hand">
+        That experience <span class="hl">cracked something open</span>.
+      </div>
+      <div class="story-body">
+        After that, my own health collapsed. 45 lbs. Pre-diabetic. Sleep apnea. Asthma. The wellness space was hopelessly fragmented. Two broken experiences → one conviction → <strong style="color: var(--teal);">Veyda</strong>.
+      </div>
+      <div class="story-sig">^ this is the real origin story — J</div>
+    </div>
+  </div>
+
+  <!-- WINDOW: AI PROMPT -->
+  <div class="window w-ai" id="win-ai">
+    <div class="titlebar">
+      <div class="traffic-lights"><div class="tl tl-r"></div><div class="tl tl-y"></div><div class="tl tl-g"></div></div>
+      <div class="titlebar-text">Ask Jayce — AI</div>
+    </div>
+    <div class="window-body">
+      <div class="ai-header">
+        <div class="ai-avatar">JS</div>
+        <div>
+          <div class="ai-label">Ask me anything</div>
+          <div class="ai-sublabel">Powered by the things I've actually done</div>
+        </div>
+      </div>
+      <div class="ai-conversation">
+        <div class="ai-msg user">What are you working on right now?</div>
+        <div class="ai-msg assistant">
+          Building <strong>Veyda</strong> — a tech-enabled integrative health platform. It's a five-pillar approach to personalized wellness, launching in LA. I'm also still running digital media for the City of West Hollywood, heading into year 10.<span class="typing-cursor"></span>
+        </div>
+      </div>
+      <div class="ai-input-row">
+        <input class="ai-input" type="text" placeholder="Ask about my work, story, or what I'm building..." />
+        <button class="ai-send">↑</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WINDOW: SKELETON 1 (Wireframe / Coming soon) -->
+  <div class="window skeleton w-skeleton" id="win-skel1">
+    <div class="titlebar">
+      <div class="traffic-lights"><div class="tl tl-r"></div><div class="tl tl-y"></div><div class="tl tl-g"></div></div>
+      <div class="titlebar-text">Projects — Loading...</div>
+    </div>
+    <div class="window-body">
+      <div class="skel-row">
+        <div class="skel-circle"></div>
+        <div style="flex:1;">
+          <div class="skel-line w-2-3"></div>
+          <div class="skel-line w-1-3"></div>
+        </div>
+      </div>
+      <div class="skel-block">
+        <span class="skel-label">Coming soon</span>
+      </div>
+      <div class="skel-line w-full"></div>
+      <div class="skel-line w-3-4"></div>
+    </div>
+  </div>
+
+  <!-- WINDOW: SKELETON 2 (Wireframe / Under construction) -->
+  <div class="window skeleton w-skeleton2" id="win-skel2">
+    <div class="titlebar">
+      <div class="traffic-lights"><div class="tl tl-r"></div><div class="tl tl-y"></div><div class="tl tl-g"></div></div>
+      <div class="titlebar-text">untitled-next.md</div>
+    </div>
+    <div class="window-body">
+      <div class="skel-block" style="height: 44px;">
+        <span class="skel-label">Header</span>
+      </div>
+      <div class="skel-line w-full"></div>
+      <div class="skel-line w-full"></div>
+      <div class="skel-line w-3-4"></div>
+      <div class="skel-line w-1-2"></div>
+      <div style="height: 16px;"></div>
+      <div class="skel-block" style="height: 40px;">
+        <span class="skel-label">Image</span>
+      </div>
+      <div class="skel-line w-full"></div>
+      <div class="skel-line w-2-3"></div>
+      <div class="skel-note">still writing this part<span class="draft-cursor"></span></div>
+    </div>
+  </div>
+
+  <!-- DOCK -->
+  <div class="dock">
+    <div class="dock-item open" data-tip="About" onclick="focus('win-about')">
+      <span class="di-accent">◉</span>
+    </div>
+    <div class="dock-item open" data-tip="Veyda" onclick="focus('win-veyda')">
+      <span class="di-teal">◈</span>
+    </div>
+    <div class="dock-item open" data-tip="Timeline" onclick="focus('win-timeline')">
+      <span>▤</span>
+    </div>
+    <div class="dock-item open" data-tip="The Why" onclick="focus('win-story')">
+      <span class="di-pink">♡</span>
+    </div>
+    <div class="dock-item open" data-tip="Ask AI" onclick="focus('win-ai')">
+      <span class="di-blue">✦</span>
+    </div>
+    <div class="dock-sep"></div>
+    <a class="dock-item" data-tip="LinkedIn" href="https://www.linkedin.com/in/jaycesimpson/" target="_blank">
+      <span style="font-size:14px;font-weight:600;">in</span>
+    </a>
+    <a class="dock-item" data-tip="Instagram" href="#">
+      <span>◐</span>
+    </a>
+    <a class="dock-item" data-tip="X" href="#">
+      <span style="font-size:14px;font-weight:500;">𝕏</span>
+    </a>
+  </div>
+
+</div>
+
+<script>
+  // Clock
+  function tick() {
+    const d = new Date();
+    const h = d.getHours() % 12 || 12;
+    const m = d.getMinutes().toString().padStart(2, '0');
+    const ap = d.getHours() >= 12 ? 'PM' : 'AM';
+    document.getElementById('clock').textContent = `${h}:${m} ${ap}`;
+  }
+  tick();
+  setInterval(tick, 30000);
+
+  // Window focus
+  let topZ = 20;
+  function focus(id) {
+    const w = document.getElementById(id);
+    if (!w) return;
+    topZ++;
+    w.style.zIndex = topZ;
+    w.style.transform = 'scale(1.008)';
+    setTimeout(() => w.style.transform = '', 120);
+  }
+
+  document.querySelectorAll('.window').forEach(w => {
+    w.addEventListener('mousedown', () => { topZ++; w.style.zIndex = topZ; });
+  });
+
+  // Drag
+  document.querySelectorAll('.titlebar').forEach(tb => {
+    let drag = false, sx, sy, ox, oy;
+    const w = tb.parentElement;
+
+    tb.addEventListener('mousedown', e => {
+      if (e.target.classList.contains('tl')) return;
+      drag = true;
+      sx = e.clientX; sy = e.clientY;
+      const r = w.getBoundingClientRect();
+      ox = r.left; oy = r.top;
+      topZ++; w.style.zIndex = topZ;
+      w.style.transition = 'none';
+      document.body.style.cursor = 'grabbing';
+    });
+
+    document.addEventListener('mousemove', e => {
+      if (!drag) return;
+      w.style.left = (ox + e.clientX - sx) + 'px';
+      w.style.top = (oy + e.clientY - sy) + 'px';
+      w.style.right = 'auto';
+      w.style.bottom = 'auto';
+    });
+
+    document.addEventListener('mouseup', () => {
+      if (drag) { drag = false; w.style.transition = ''; document.body.style.cursor = ''; }
+    });
+  });
+</script>
+</body>
+</html>
