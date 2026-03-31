@@ -44,9 +44,7 @@ export function ModalWindow({
               width: "min(760px, 92vw)",
               height: "72vh",
               borderRadius: "0.75rem",
-              background: skeleton ? "rgba(30, 30, 30, 0.92)" : "rgba(30, 30, 30, 0.95)",
-              backdropFilter: "blur(50px) saturate(120%)",
-              WebkitBackdropFilter: "blur(50px) saturate(120%)",
+              background: "#1e1e1e",
               boxShadow:
                 "0 33px 81px rgba(0, 0, 0, 0.31), inset 0 0 0 0.9px rgba(255,255,255,0.12), 0 0 0 1px rgba(0,0,0,0.3)",
             }}

@@ -48,8 +48,7 @@ function DraggableIcon({ icon, index, onOpen }: DraggableIconProps) {
 
   const handlePointerDown = useCallback(
     (e: React.PointerEvent) => {
-      e.preventDefault();
-      (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
+      try { (e.target as HTMLElement).setPointerCapture(e.pointerId); } catch {/* ignore */}
       dragState.current = {
         dragging: true,
         startX: e.clientX,
@@ -75,7 +74,7 @@ function DraggableIcon({ icon, index, onOpen }: DraggableIconProps) {
     (e: React.PointerEvent) => {
       const ds = dragState.current;
       if (!ds) return;
-      (e.target as HTMLElement).releasePointerCapture?.(e.pointerId);
+      try { (e.target as HTMLElement).releasePointerCapture(e.pointerId); } catch {/* ignore */}
       if (!ds.moved) onOpen(icon.id);
       dragState.current = null;
     },
@@ -104,6 +103,7 @@ function DraggableIcon({ icon, index, onOpen }: DraggableIconProps) {
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
+      onClick={() => { if (!dragState.current?.moved) onOpen(icon.id); }}
       whileHover={{ scale: 1.04 }}
     >
       {/* macOS PNG icon */}
